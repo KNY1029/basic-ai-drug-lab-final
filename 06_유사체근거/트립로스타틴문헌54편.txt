@@ -1,0 +1,56 @@
+PubMed 검색식 tryprostatin*  (2026-12-23, 전체 54편)
+
+PMID 41493504  2026  Mangrove soil-derived Streptomyces viridiostaticus as a source of dual therapeutic bioactives: antimicrobial proteins and Tryprostatin B alkaloid with anticancer potency.
+PMID 41141826  2025  A Concise Total Synthesis of Tryprostatins A and B and Epimers.
+PMID 40703228  2025  Isolation and characterization of Boudabousia marimammalium from a mangrove habitat: identification of dual-function antimicrobial and anticancer peptides.
+PMID 38344285  2024  Molecular authentication, metabolite profiling and in silico-in vitro cytotoxicity screening of endophytic Penicillium ramusculum from Withania somnifera for breast cancer therapeutics.
+PMID 38334086  2024  Discovery of Anti-Hypercholesterolemia Agents Targeting LXRα from Marine Microorganism-Derived Natural Products.
+PMID 37396348  2023  Promising bioactive metabolites of mangrove inhabitant Streptomyces tauricus and prostate cancer PC3 cell inhibition by antimicrobial peptides.
+PMID 36269004  2022  In vitro Applications of the Terpene Mini-Path 2.0.
+PMID 34745544  2021  Synthesis of tryptophan-containing 2,5-diketopiperazines via sequential C-H activation: total syntheses of tryprostatin A, maremycins A and B.
+PMID 34056238  2021  Bioinspired Brønsted Acid-Promoted Regioselective Tryptophan Isoprenylations.
+PMID 33643664  2020  Indole C6 Functionalization of Tryprostatin B Using Prenyltransferase CdpNPT.
+PMID 33332106  2020  Structural and Functional Analyses of a Spiro-Carbon-Forming, Highly Promiscuous Epoxidase from Fungal Natural Product Biosynthesis.
+PMID 31894179  2019  Mild and Practical Indole C2 Allylation by Allylboration of in situ Generated 3-Chloroindolenines.
+PMID 31026268  2019  Characterization of the putative polysaccharide synthase CpsA and its effects on the virulence of the human pathogen Aspergillus fumigatus.
+PMID 30822136  2019  Aspergilolide, a steroid lactone produced by an endophytic fungus Aspergillus sp. MBL1612 isolated from Paeonia ostii.
+PMID 30690185  2019  Towards modern anticancer agents that interact with tubulin.
+PMID 30561217  2019  Total Synthesis of Tryprostatin B: Synthesis and Asymmetric Phase-Transfer-Catalyzed Reaction of Prenylated Gramine Salt.
+PMID 30226371  2018  A Nonheme Fe(II)/2-Oxoglutarate-Dependent Oxygenase Catalyzes a Double Bond Migration within a Dimethylallyl Moiety Accompanied by Hydroxylation.
+PMID 29551195  2018  Dysregulated gliotoxin biosynthesis attenuates the production of unrelated biosynthetic gene cluster-encoded metabolites in Aspergillus fumigatus.
+PMID 28803474  2017  Bioinspired Indole Prenylation Reactions in Water.
+PMID 28570807  2017  Mechanism of Formation of the Nonstandard Product in the Prenyltransferase Reaction of the G115T Mutant of FtmPT1: A Case of Reaction Dynamics Calling the Shots?
+PMID 28213885  2017  Epigenetic modifier induced enhancement of fumiquinazoline C production in Aspergillus fumigatus (GA-L7): an endophytic fungus from Grewia asiatica L.
+PMID 27833992  2017  Mutation on Gly115 and Tyr205 of the cyclic dipeptide C2-prenyltransferase FtmPT1 increases its catalytic activity toward hydroxynaphthalenes.
+PMID 26640821  2015  Engineered Production of Tryprostatins in E. coli through Reconstitution of a Partial ftm Biosynthetic Gene Cluster from Aspergillus sp.
+PMID 25616934  2015  Integrating docking and molecular dynamics approaches for a series of proline-based 2,5-diketopiperazines as novel αβ-tubulin inhibitors.
+PMID 25188320  2014  Origin of product selectivity in a prenyl transfer reaction from the same intermediate: exploration of multiple FtmPT1-catalyzed prenyl transfer pathways.
+PMID 24606044  2015  Computational design of Tryprostatin-A derivatives as novel αβ-tubulin inhibitors.
+PMID 24188331  2013  Potential allelopathic indole diketopiperazines produced by the plant endophytic Aspergillus fumigatus using the one strain-many compounds method.
+PMID 24121553  2013  Distinct mechanisms for spiro-carbon formation reveal biosynthetic pathway crosstalk.
+PMID 24014462  2013  Potential rearrangements in the reaction catalyzed by the indole prenyltransferase FtmPT1.
+PMID 23649274  2013  A point mutation in ftmD blocks the fumitremorgin biosynthetic pathway in Aspergillus fumigatus strain Af293.
+PMID 21031390  2010  Total synthesis of tryprostatins A and B.
+PMID 19373974  2009  Improved tryprostatin B production by heterologous gene expression in Aspergillus nidulans.
+PMID 19149573  2009  Indole prenyltransferases from fungi: a new enzyme group with high potential for the production of prenylated indole derivatives.
+PMID 18321710  2008  Synthesis and structure-activity relationship studies on tryprostatin A, an inhibitor of breast cancer resistance protein.
+PMID 17047877  2006  Studies in sigmatropic rearrangements of N-prenylindole derivatives--a formal enantiomerically pure synthesis of tryprostatin B.
+PMID 16917002  2006  ABCG2 expression, function, and promoter methylation in human multiple myeloma.
+PMID 16755625  2006  The fumitremorgin gene cluster of Aspergillus fumigatus: identification of a gene encoding brevianamide F synthetase.
+PMID 15857393  2005  Dopamine D2 receptor stimulation of mitogen-activated protein kinases mediated by cell type-dependent transactivation of receptor tyrosine kinases.
+PMID 15468070  2004  Preparation and synthetic applications of 2-halotryptophan methyl esters: synthesis of spirotryprostatin B.
+PMID 14566821  2003  Reversal of breast cancer resistance protein-mediated drug resistance by tryprostatin A.
+PMID 12946267  2003  Enhanced exposure of phosphatidylserine in human gastric carcinoma cells overexpressing the half-size ABC transporter BCRP (ABCG2).
+PMID 12946134  2003  Brief total synthesis of the cell cycle inhibitor tryprostatin B and related preparation of its alanine analogue.
+PMID 12678775  2003  Development and application of bioprobes for Mammalian cell cycle analyses.
+PMID 11931609  2002  Biological activity of the tryprostatins and their diastereomers on human carcinoma cell lines.
+PMID 11421771  2001  Efficient asymmetric synthesis of biologically important tryptophan analogues via a palladium-mediated heteroannulation reaction.
+PMID 11392530  2001  The synthesis of amino-acid functionalized beta-carbolines as topoisomerase II inhibitors.
+PMID 11058035  2000  Synthesis and evaluation of microtubule assembly inhibition and cytotoxicity of prenylated derivatives of cyclo-L-Trp-L-Pro.
+PMID 10780915  2000  Synthesis and evaluation of tryprostatin B and demethoxyfumitremorgin C analogues.
+PMID 9766472   1998  Effects of tryprostatin derivatives on microtubule assembly in vitro and in situ.
+PMID 9677311   1998  Tryprostatin A, a specific and novel inhibitor of microtubule assembly.
+PMID 9043671   1997  Screening of cell cycle inhibitors from microbial metabolites by a bioassay using a mouse cdc2 mutant cell line, tsFT210.
+PMID 8698635   1996  Novel mammalian cell cycle inhibitors, tryprostatins A, B and other diketopiperazines produced by Aspergillus fumigatus. II. Physico-chemical properties and structures.
+PMID 8698634   1996  Novel mammalian cell cycle inhibitors, tryprostatins A, B and other diketopiperazines produced by Aspergillus fumigatus. I. Taxonomy, fermentation, isolation and biological properties.
+PMID 8557590   1995  Tryprostatins A and B, novel mammalian cell cycle inhibitors produced by Aspergillus fumigatus.

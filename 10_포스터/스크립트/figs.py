@@ -1,0 +1,110 @@
+# -*- coding: utf-8 -*-
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import matplotlib.font_manager as fm
+import numpy as np, pandas as pd
+
+for nm in ('Malgun Gothic', 'MalgunGothic', '맑은 고딕'):
+    if any(f.name == nm for f in fm.fontManager.ttflist):
+        plt.rcParams['font.family'] = nm; break
+plt.rcParams['axes.unicode_minus'] = False
+# 주색 한 계열의 밝기 차이로만 구분한다. 색상을 더 늘리지 않는다.
+NAVY, BLUE, GREY, RED = '#1D4E4B', '#99BBB4', '#9aa7b4', '#A44A28'
+BIG, MED, SML = 30, 26, 22
+
+# ---------- 그림 4: 도킹 점수 ----------
+labels = ['O90\n(공결정 작용제)', 'Tryprostatin B\n(후보)', 'Tryprostatin A\n(유사체)']
+vals = [-10.436, -10.225, -9.997]
+fig, ax = plt.subplots(figsize=(10.5, 7.6))
+bars = ax.bar(labels, vals, color=[GREY, NAVY, BLUE], width=0.58,
+              edgecolor='white', linewidth=2)
+for b, v in zip(bars, vals):
+    ax.text(b.get_x()+b.get_width()/2, v-0.30, '%.2f' % v, ha='center', va='top',
+            fontsize=BIG, fontweight='bold', color='white')
+ax.set_ylabel('Vina 결합에너지 (kcal/mol)', fontsize=MED, labelpad=12)
+ax.set_ylim(-11.6, 0); ax.tick_params(labelsize=SML)
+ax.set_xticklabels(labels, fontsize=SML)
+ax.grid(axis='y', alpha=0.28, linewidth=1.2); ax.set_axisbelow(True)
+for s in ('top','right'): ax.spines[s].set_visible(False)
+ax.set_title('상자 26 Å · exhaustiveness 32 · 동일 조건', fontsize=SML, color='#555', pad=14)
+fig.tight_layout(); fig.savefig('img/p_scores.png', dpi=170); plt.close(fig)
+
+# ---------- 그림 3: 재도킹 검증 ----------
+fig, axes = plt.subplots(1, 3, figsize=(21.0, 6.6))
+ax = axes[0]
+b = ax.bar(['상자 26 Å','상자 34 Å'], [0.852, 0.888], color=NAVY, width=0.5,
+           edgecolor='white', linewidth=2)
+for bb, v in zip(b, [0.852, 0.888]):
+    ax.text(bb.get_x()+bb.get_width()/2, v+0.06, '%.3f' % v, ha='center',
+            fontsize=BIG, fontweight='bold', color=NAVY)
+ax.axhline(2.0, color=RED, ls='--', lw=3)
+ax.text(0.5, 2.09, '합격 기준 2 Å', color=RED, fontsize=MED, fontweight='bold', ha='center')
+ax.set_ylim(0, 2.65); ax.set_ylabel('결정 좌표와 RMSD (Å)', fontsize=MED, labelpad=10)
+ax.set_title('재도킹 포즈와 결정 좌표의 차이', fontsize=MED, fontweight='bold', pad=14)
+ax.tick_params(labelsize=SML); ax.grid(axis='y', alpha=0.28); ax.set_axisbelow(True)
+for s in ('top','right'): ax.spines[s].set_visible(False)
+
+ax = axes[1]
+names = ['O90\n(재도킹)', 'Tryprostatin B\n(후보)', 'Tryprostatin A\n(유사체)']
+d = [0.37, 2.58, 1.42]
+b = ax.bar(names, d, color=[GREY, NAVY, BLUE], width=0.46, edgecolor='white', linewidth=2)
+for bb, v in zip(b, d):
+    ax.text(bb.get_x()+bb.get_width()/2, v+0.07, '%.2f' % v, ha='center',
+            fontsize=BIG, fontweight='bold', color='#333')
+ax.set_ylim(0, 3.2); ax.set_ylabel('공결정 리간드 중심까지 (Å)', fontsize=MED, labelpad=10)
+ax.set_title('최상위 포즈와 결정 리간드 중심의 거리', fontsize=MED, fontweight='bold', pad=14)
+ax.tick_params(labelsize=SML); ax.set_xticklabels(names, fontsize=18)
+ax.grid(axis='y', alpha=0.28); ax.set_axisbelow(True)
+for s in ('top','right'): ax.spines[s].set_visible(False)
+
+# 세 번째 칸: 상자 크기를 바꿔도 같은 포즈가 나오는가
+# (값은 실행된 노트북 출력에서 가져온 26 Å 포즈와 34 Å 포즈 사이의 RMSD)
+ax = axes[2]
+nm3 = ['O90\n(재도킹)', 'Tryprostatin B\n(후보)', 'Tryprostatin A\n(유사체)']
+r3 = [0.742, 0.110, 0.079]
+b = ax.bar(nm3, r3, color=[GREY, NAVY, BLUE], width=0.46, edgecolor='white', linewidth=2)
+for bb, v in zip(b, r3):
+    ax.text(bb.get_x()+bb.get_width()/2, v+0.022, '%.3f' % v, ha='center',
+            fontsize=BIG, fontweight='bold', color='#333')
+ax.set_ylim(0, 0.95); ax.set_ylabel('26 Å 포즈와 34 Å 포즈의 RMSD (Å)', fontsize=MED, labelpad=10)
+ax.set_title('26 Å 상자와 34 Å 상자의 포즈 차이', fontsize=MED, fontweight='bold', pad=14)
+ax.tick_params(labelsize=SML); ax.set_xticklabels(nm3, fontsize=18)
+ax.grid(axis='y', alpha=0.28); ax.set_axisbelow(True)
+for s_ in ('top','right'): ax.spines[s_].set_visible(False)
+
+fig.tight_layout(w_pad=5.5); fig.savefig('img/p_valid.png', dpi=170); plt.close(fig)
+
+# 그림에 적어 넣은 숫자를 남긴다. 검사가 원본과 맞는지 되짚는다.
+import json as _json
+_json.dump({'재도킹_RMSD_Å': {'26 A': 0.852, '34 A': 0.888},
+            '공결정중심까지_Å': {'O90': 0.37, '후보': 2.58, '유사체': 1.42},
+            '상자간_포즈RMSD_Å': {'O90': 0.742, '후보': 0.110, '유사체': 0.079}},
+           open('img/_fignums_valid.json', 'w', encoding='utf-8'),
+           ensure_ascii=False, indent=1)
+
+# ---------- 그림 5: 접촉 잔기 ----------
+df = pd.read_csv('../poster/plip_table.csv', encoding='utf-8-sig')
+res = df.iloc[:, 0].tolist()
+cols = list(df.columns[1:])
+M = np.zeros((len(cols), len(res)))
+for i, c in enumerate(cols):
+    for j, v in enumerate(df[c].fillna('')):
+        if str(v).strip(): M[i, j] = 1
+SHARED = {'PHE257','LEU260','ALA261','LEU299','PHE315','HIS421'}
+fig, ax = plt.subplots(figsize=(17.0, 5.2))
+ax.imshow(M, aspect='auto', cmap='Blues', vmin=0, vmax=1.5)
+ax.set_xticks(range(len(res)))
+ax.set_xticklabels([r.capitalize() for r in res], rotation=60, ha='right', fontsize=SML)
+for t, r in zip(ax.get_xticklabels(), res):
+    if r.upper() in SHARED: t.set_color(RED); t.set_fontweight('bold')
+ax.set_yticks(range(len(cols)))
+ax.set_yticklabels(['O90 결정 (실측)', 'Tryprostatin B 도킹', 'Tryprostatin A 도킹'],
+                   fontsize=MED)
+ax.set_xticks(np.arange(-.5, len(res), 1), minor=True)
+ax.set_yticks(np.arange(-.5, len(cols), 1), minor=True)
+ax.grid(which='minor', color='white', linewidth=2.5)
+ax.tick_params(which='minor', length=0)
+ax.set_title('칠해진 칸 = 접촉 있음   |   빨간 글씨 = 후보가 O90 결정 포즈와 공유하는 6개',
+             fontsize=MED, color='#333', pad=16)
+fig.tight_layout(); fig.savefig('img/p_contacts.png', dpi=170); plt.close(fig)
+print('포스터용 그림 3장 생성')

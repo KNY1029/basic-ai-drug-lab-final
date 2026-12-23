@@ -1,0 +1,272 @@
+TRYPROSTATIN A (CHEMBL289159) 활성 90건
+
+NCI-H520                                             CHEMBL614099   Cell survival 80.1         %    
+    assay CHEMBL684141 | doc CHEMBL1135835 | type F
+    Growth inhibitory activity against H520 (human lung) cancer cell line at 10 uM dose
+NCI-H520                                             CHEMBL614099   Cell survival 79.4         %    
+    assay CHEMBL684143 | doc CHEMBL1135835 | type F
+    Growth inhibitory activity against H520 (human lung) cancer cell line at 100 uM dose.
+MCF7                                                 CHEMBL387      Cell survival 100.0        %    
+    assay CHEMBL716001 | doc CHEMBL1135835 | type F
+    Growth inhibitory activity against MCF-7 (human breast) cancer cell line at 10 uM dose.
+MCF7                                                 CHEMBL387      Cell survival 95.0         %    
+    assay CHEMBL716003 | doc CHEMBL1135835 | type F
+    Growth inhibitory activity against MCF-7 (human breast) cancer cell line at 100 uM dose.
+PC-3                                                 CHEMBL390      Cell survival 99.2         %    
+    assay CHEMBL760669 | doc CHEMBL1135835 | type F
+    Growth inhibitory activity against PC-3 (human prostate) cancer cell line at 10 uM dose.
+PC-3                                                 CHEMBL390      Cell survival 95.6         %    
+    assay CHEMBL760671 | doc CHEMBL1135835 | type F
+    Growth inhibitory activity against PC-3 (human prostate) cancer cell line at 100 uM dose.
+MCF7                                                 CHEMBL387      Inhibition 100.0        %    
+    assay CHEMBL922087 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human MCF7 cells at 10 uM after 72 hrs by Cell Titer 96 Aqueous Non-Radioactive assay
+NON-PROTEIN TARGET                                   CHEMBL3879801  Inhibition 80.1         %    
+    assay CHEMBL922085 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human H520 cells at 10 uM after 72 hrs by Cell Titer 96 Aqueous Non-Radioactive assay
+NON-PROTEIN TARGET                                   CHEMBL3879801  Inhibition 79.4         %    
+    assay CHEMBL922086 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human H520 cells at 100 uM after 72 hrs by Cell Titer 96 Aqueous Non-Radioactive assay
+MCF7                                                 CHEMBL387      Inhibition 95.0         %    
+    assay CHEMBL922088 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human MCF7 cells at 100 uM after 72 hrs by Cell Titer 96 Aqueous Non-Radioactive assay
+PC-3                                                 CHEMBL390      Inhibition 99.2         %    
+    assay CHEMBL922089 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human PC3 cells at 10 uM after 72 hrs by Cell Titer 96 Aqueous Non-Radioactive assay
+PC-3                                                 CHEMBL390      Inhibition 95.6         %    
+    assay CHEMBL922090 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human PC3 cells at 100 uM after 72 hrs by Cell Titer 96 Aqueous Non-Radioactive assay
+CCRF-CEM                                             CHEMBL382      GI50    100000.0     nM   
+    assay CHEMBL922094 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human CCRF-CEM cells
+NON-PROTEIN TARGET                                   CHEMBL3879801  GI50    11300.0      nM   
+    assay CHEMBL922095 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human HL60 (TB) cells
+K562                                                 CHEMBL385      GI50    2730.0       nM   
+    assay CHEMBL922096 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human K562 cells
+MOLT-4                                               CHEMBL614177   GI50    None         None 
+    assay CHEMBL922097 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human MOLT4 cells
+RPMI-8226                                            CHEMBL614882   GI50    37100.0      nM   
+    assay CHEMBL922098 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human RPMI8226 cells
+SR                                                   CHEMBL614300   GI50    5680.0       nM   
+    assay CHEMBL922099 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human SR cells
+HOP-92                                               CHEMBL613889   GI50    21200.0      nM   
+    assay CHEMBL922100 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human HOP92 cells
+EKVX                                                 CHEMBL614487   GI50    100000.0     nM   
+    assay CHEMBL922101 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human EKVX cells
+COLO 205                                             CHEMBL614561   GI50    100000.0     nM   
+    assay CHEMBL922102 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human COLO205 cells
+HT-29                                                CHEMBL384      GI50    None         None 
+    assay CHEMBL922103 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human HT29 cells
+LOX IMVI                                             CHEMBL614096   GI50    100000.0     nM   
+    assay CHEMBL922232 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human LOX IMVI cells
+OVCAR-3                                              CHEMBL614213   GI50    100000.0     nM   
+    assay CHEMBL922104 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human OVCAR-3 cells
+IGROV-1                                              CHEMBL613984   GI50    90500.0      nM   
+    assay CHEMBL922105 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human IGROV1 cells
+PC-3                                                 CHEMBL390      GI50    94000.0      nM   
+    assay CHEMBL922093 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human PC3 cells after 72 hrs by Cell Titer 96 Aqueous Non-Radioactive assay
+DU-145                                               CHEMBL613508   GI50    100000.0     nM   
+    assay CHEMBL922106 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human DU145 cells
+NON-PROTEIN TARGET                                   CHEMBL3879801  GI50    100000.0     nM   
+    assay CHEMBL923094 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human MDA-MB-2321
+BT-549                                               CHEMBL614072   GI50    79700.0      nM   
+    assay CHEMBL923095 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human BT549 cells
+MCF7                                                 CHEMBL387      GI50    100000.0     nM   
+    assay CHEMBL922092 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human MCF7 cells after 72 hrs by Cell Titer 96 Aqueous Non-Radioactive assay
+UO-31                                                CHEMBL614388   GI50    100000.0     nM   
+    assay CHEMBL923096 | doc CHEMBL1144702 | type F
+    Cytotoxicity against human UO31 cells
+Molecular identity unknown                           CHEMBL612546   Activity None         None 
+    assay CHEMBL923098 | doc CHEMBL1144702 | type F
+    Cell cycle arrest in mouse tsFT210 cells assessed as accumulation at M phase at 30 uM after 18 hrs by flow cytometry
+NON-PROTEIN TARGET                                   CHEMBL3879801  IC50    68000.0      nM   
+    assay CHEMBL923097 | doc CHEMBL1144702 | type F
+    Antiproliferative activity against mouse tsFT210 cells after 48 hrs by WST-8 assay
+Unchecked                                            CHEMBL612545   IC50    250000.0     nM   
+    assay CHEMBL922084 | doc CHEMBL1144702 | type B
+    Inhibition of tubulin polymerization in presence of microtubule-associated proteins
+KB                                                   CHEMBL398      Activity None         None 
+    assay CHEMBL1034632 | doc CHEMBL1151834 | type F
+    Cytotoxicity against human KB cells after 48 hrs by MTT assay
+K562                                                 CHEMBL385      IC50    41000.0      nM   
+    assay CHEMBL1034633 | doc CHEMBL1151834 | type F
+    Cytotoxicity against human K562 cells after 48 hrs by MTT assay
+MCF7                                                 CHEMBL387      Activity None         None 
+    assay CHEMBL1034634 | doc CHEMBL1151834 | type F
+    Cytotoxicity against human MCF7 cells after 48 hrs by MTT assay
+PC-12                                                CHEMBL612556   Activity None         None 
+    assay CHEMBL1034635 | doc CHEMBL1151834 | type F
+    Induction of neurite outgrowth in rat PC12 cells at 10 uM after 2 days by phase-contrast microscope
+Broad substrate specificity ATP-binding cassette tra CHEMBL5393     Activity None         None 
+    assay CHEMBL2075185 | doc CHEMBL2073819 | type F
+    TP_TRANSPORTER: inhibition of C6-NBD-PS efflux in BCRP-expressing EPG85-257 cells
+ATP-dependent translocase ABCB1                      CHEMBL4302     Activity None         None 
+    assay CHEMBL2075367 | doc CHEMBL2073819 | type F
+    TP_TRANSPORTER: inhibition of C6-NBD-PS efflux in MDR1-expressing EPG85-257 cells
+Artemia salina                                       CHEMBL612341   LC50    44.8         ug.mL-1
+    assay CHEMBL3050935 | doc CHEMBL3045178 | type A
+    Toxicity in Artemia salina (brine shrimp) at 28 degC after 48 hr
+CDGSH iron-sulfur domain-containing protein 1        CHEMBL1795168  IC50    3387.0       nM   
+    assay CHEMBL3863230 | doc CHEMBL3862005 | type B
+    Displacement of [3H]rosiglitazone from recombinant human C-terminal His-tagged MitoNEET cytosolic domain (32 to 108 residues) expressed in Escherichia
+CDGSH iron-sulfur domain-containing protein 1        CHEMBL1795168  Ki      145.0        nM   
+    assay CHEMBL3863231 | doc CHEMBL3862005 | type B
+    Displacement of [3H]rosiglitazone from recombinant human C-terminal His-tagged MitoNEET cytosolic domain (32 to 108 residues) expressed in Escherichia
+Broad substrate specificity ATP-binding cassette tra CHEMBL5393     Inhibition None         %    
+    assay CHEMBL3876145 | doc CHEMBL3875184 | type B
+    Inhibition of BCRP in human K562 cells assessed as potentiation of SN38-mediated growth inhibition at 3 uM after 4 days by coulter counter method
+Broad substrate specificity ATP-binding cassette tra CHEMBL5393     Inhibition None         %    
+    assay CHEMBL3876146 | doc CHEMBL3875184 | type B
+    Inhibition of BCRP (unknown origin)-dependent ATPase activity at 50 uM after 30 mins by malachite green method
+Unchecked                                            CHEMBL612545   Inhibition 40.0         %    
+    assay CHEMBL4386394 | doc CHEMBL4385609 | type B
+    Inhibition of bovine brain microtubule assembly at 250 uM by turbidimetric assay relative to control
+Unchecked                                            CHEMBL612545   MIC     16400.0      nM   
+    assay CHEMBL4386393 | doc CHEMBL4385609 | type F
+    Cytotoxicity against mouse tsFT210 cells
+Oxysterols receptor LXR-alpha                        CHEMBL2808     Activity None         None 
+    assay CHEMBL5380184 | doc CHEMBL5376011 | type B
+    Agonist activity at LXRalpha in human HepG2 cells assessed as upregulation of ABCA1 protein expression level at 25 uM incubated for 24 hrs by Western 
+Oxysterols receptor LXR-alpha                        CHEMBL2808     FC      2.05         None 
+    assay CHEMBL5380185 | doc CHEMBL5376011 | type B
+    Agonist activity at LXRalpha in human HepG2 cells assessed as upregulation of ABCA1 mRNA expression by measuring fold change at 25 uM incubated for 24
+Oxysterols receptor LXR-alpha                        CHEMBL2808     FC      5.01         None 
+    assay CHEMBL5380186 | doc CHEMBL5376011 | type B
+    Agonist activity at LXRalpha in human HepG2 cells assessed as upregulation of CYP7A1 mRNA expression by measuring fold change at 25 uM incubated for 2
+Unchecked                                            CHEMBL612545   Activity None         None 
+    assay CHEMBL5380187 | doc CHEMBL5376011 | type F
+    Effect on LXRbeta mRNA expression in human HepG2 cells at 25 uM incubated for 24 hrs by RT-qPCR analysis
+Unchecked                                            CHEMBL612545   Activity None         None 
+    assay CHEMBL5380188 | doc CHEMBL5376011 | type F
+    Effect on ABCG1 mRNA expression in human HepG2 cells at 25 uM incubated for 24 hrs by RT-qPCR analysis
+HepG2                                                CHEMBL395      IC50    50000.0      nM   
+    assay CHEMBL5380189 | doc CHEMBL5376011 | type T
+    Cytotoxicity against human HepG2 cells assessed as reduction in cell viability incubated for 24 hrs by CCK8 assay
+Oxysterols receptor LXR-alpha                        CHEMBL2808     Activity None         None 
+    assay CHEMBL5380190 | doc CHEMBL5376011 | type B
+    Agonist activity at LXRalpha in human HepG2 cells assessed as upregulation of CYP7A1 protein expression level at 25 uM incubated for 24 hrs by Western
+Oxysterols receptor LXR-alpha                        CHEMBL2808     Kd      10.2         nM   
+    assay CHEMBL5380191 | doc CHEMBL5376011 | type B
+    Binding affinity to full length human LXRalpha assessed as dissociation constant by SPR analysis
+HepG2                                                CHEMBL395      Activity None         None 
+    assay CHEMBL5380192 | doc CHEMBL5376011 | type F
+    Improvement of lipid metabolism in palmitic acid and oleic acid induced human HepG2 cell model of hepatic steatosis assessed as reduction in lipid dro
+HepG2                                                CHEMBL395      Activity None         None 
+    assay CHEMBL5380193 | doc CHEMBL5376011 | type F
+    Improvement of lipid metabolism in palmitic acid and oleic acid induced human HepG2 cell model of hepatic steatosis assessed as reduction in total cel
+HepG2                                                CHEMBL395      Activity None         None 
+    assay CHEMBL5380194 | doc CHEMBL5376011 | type F
+    Improvement of lipid metabolism in palmitic acid and oleic acid induced human HepG2 cell model of hepatic steatosis assessed as reduction in triglycer
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380195 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as improvement in hepatocyte degeneration at 300 microg/kg
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380196 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as reduction of fine vacuoles in the cytoplasm at 300 micr
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380197 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as reduction in hepatocyte lysis necrosis at 300 microg/kg
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380198 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as improvement in hepatocyte liposis at 300 microg/kg, ip 
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380199 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as improvement in hepatocyte degeneration at 300 microg/kg
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380200 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as reduction of fine vacuoles in the cytoplasm at 300 micr
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380201 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as reduction in hepatocyte lysis necrosis at 300 microg/kg
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380202 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as improvement in hepatocyte liposis at 300 microg/kg, ip 
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380203 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as reduction in degree of hepatic steatosis at 300 microg/
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380204 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as reduction in degree of hepatic steatosis at 300 microg/
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380205 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet induced C57BL/6J mouse assessed as reduction in serum alanine aminotransferase level a
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380206 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet induced C57BL/6J mouse assessed as reduction in serum aspartate aminotransferase level
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380207 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet induced C57BL/6J mouse assessed as reduction in total cholesterol level in plasma at 3
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380208 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet induced C57BL/6J mouse assessed as reduction in plasma low-density lipoprotein cholest
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380209 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet induced C57BL/6J mouse assessed as reduction in hepatocyte damage at 300 microg/kg, ip
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380210 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as improvement in hepatocellular degener
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380211 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as improvement in hepatic steatosis at 3
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380212 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as improvement in liver lipid droplet ac
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380213 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as improvement in hepatocellular degener
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380214 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as improvement in hepatic steatosis at 3
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380215 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as improvement in liver lipid droplet ac
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380216 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as reduction in serum alanine aminotrans
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380217 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as reduction in serum aspartate aminotra
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380218 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as reduction in serum total cholesterol 
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380219 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as reduction in serum triglycerides leve
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380220 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as reduction in serum low density lipopr
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380221 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as reduction in serum high density lipop
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380222 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as upregulation in ABCA1 protein level a
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380223 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed LXRalpha knockout C57BL/6J mouse assessed as upregulation in CYP7A1 protein level 
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380224 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as reduction in SREBP1 protein level at 300 microg/kg, ip 
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380225 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as reduction in FASN protein level at 300 microg/kg, ip ad
+Mus musculus                                         CHEMBL375      Activity None         None 
+    assay CHEMBL5380226 | doc CHEMBL5376011 | type F
+    Antihypercholesterolemic activity against high cholesterol diet fed C57BL/6J mouse assessed as reduction in SCD1 protein level at 300 microg/kg, ip ad

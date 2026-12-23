@@ -1,0 +1,72 @@
+######## P41145: 실험구조 41건
+    후보 중원자 21 기준, 리간드 크기가 맞는 순서 상위 8건
+    PDB        해상도    리간드 중원자        비율  변이/제목
+    6B73       3.1    OLA 20       1.05       Crystal Structure of a nanobody-stabilized active state of
+    7UL3       3.0    FO9 20       1.05       CryoEM Structure of Inactive H2R Bound to Famotidine, Nb6M
+    9W49       2.9  A1LWX 24       0.88       Cryo-EM structure of human kappa opioid receptor -G protei
+    4DJH       2.9    OLC 25       0.84       Structure of the human kappa opioid receptor in complex wi
+    8F7W      3.19    PLM 18       1.17       Gi bound kappa-opioid receptor in complex with dynorphin
+    9PA1      2.63    1PC 18       1.17       PCP bound kappa-opioid receptor in complex with Gi1
+    9UXX       3.6    PLM 18       1.17       SalA bound Kappa Opioid Receptor homodimer
+    8VVG       3.3  A1AD5 26       0.81       Kappa opioid receptor in complex with heterotrimerig Gi pr
+
+######## P35372: 실험구조 38건
+    후보 중원자 21 기준, 리간드 크기가 맞는 순서 상위 8건
+    PDB        해상도    리간드 중원자        비율  변이/제목
+    8EF6       3.2    MOI 21       1.00       Morphine-bound mu-opioid receptor-Gi complex
+    9PPQ      3.34  A1CIX 22       0.95       Locally-refined Mu-Opioid Receptor bound with novel compou
+    9VJT      2.97  A1ESG 23       0.91       Cryo-EM structure of MST-OR complex
+    9XC6      3.04  A1ESG 23       0.91       Cryo-EM structure of BMS-986187-bound MOR-Gi1 complex
+    9PA3      3.05  A1CHE 19       1.11       3-OH-PCP bound mu-opioid receptor in complex with Gi1
+    8K9L      3.05    VV9 24       0.88       Full agonist- and positive allosteric modulator-bound mu-t
+    8Y72      2.65    VV9 24       0.88       positive allosteric modulator(BMS986122)-bound mu-opioid r
+    9PXU       3.4  A1APV 24       0.88       Inactive-state naloxone-mu opioid receptor nanobody6 compl
+
+######## P41143: 실험구조 18건
+    후보 중원자 21 기준, 리간드 크기가 맞는 순서 상위 8건
+    PDB        해상도    리간드 중원자        비율  변이/제목
+    4N6H       1.8    OLA 20       1.05       1.8 A Structure of the human delta opioid 7TM receptor (PS
+    4RWD       2.7    OLA 20       1.05       XFEL structure of the human delta opioid receptor in compl
+    6PT2       2.8    OLA 20       1.05       Crystal structure of the active delta opioid receptor in c
+    4RWA      3.28    OLC 25       0.84       Synchrotron structure of the human delta opioid receptor i
+    9PPX      3.04  A1CLJ 25       0.84       CryoEM structure of delta opioid receptor bound to G prote
+    8F7S       3.0    PLM 18       1.17       Gi bound delta-opioid receptor in complex with deltorphin
+    8Y45      3.45  A1LXY 29       0.72       Cryo-EM structure of opioid receptor with biased agonist
+    9PQ0      3.12  A1LXY 29       0.72       CryoEM structure of delta opioid receptor bound to G prote
+
+######## Q13133: 실험구조 7건
+    후보 중원자 26 기준, 리간드 크기가 맞는 순서 상위 8건
+    PDB        해상도    리간드 중원자        비율  변이/제목
+    5AVI       2.7    4KM 30       0.87       Crystal structure of LXRalpha in complex with tert-butyl b
+    1UHL       2.9    444 31       0.84       Crystal structure of the LXRalfa-RXRbeta LBD heterodimer
+    3IPS      2.26    O90 32       0.81       X-ray structure of benzisoxazole synthetic agonist bound t
+    3IPU       2.4    O40 34       0.76       X-ray structure of benzisoxazole urea synthetic agonist bo
+    5HJS      1.72    668 35       0.74       Identification of LXRbeta selective agonists for the treat
+    5AVL       2.8    4KQ 36       0.72       Crystal structure of LXRalpha in complex with tert-butyl b
+    3IPQ       2.0    965 41       0.63       X-ray structure of GW3965 synthetic agonist bound to the L
+
+######## Q9NZ45: 실험구조 12건
+    후보 중원자 26 기준, 리간드 크기가 맞는 순서 상위 8건
+    PDB        해상도    리간드 중원자        비율  변이/제목
+    7P0O      1.65    4OY 27       0.96       mitoNEET bound to M1 molecule
+    6DE9      1.95    FUN 21       1.24       mitoNEET bound to furosemide
+
+######## Q13547: 실험구조 22건
+    후보 중원자 21 기준, 리간드 크기가 맞는 순서 상위 8건
+    PDB        해상도    리간드 중원자        비율  변이/제목
+    12GT      2.56  A1DB2 21       1.00       HDAC1-MTA1 in complex with WNA0 (7-(dimethylamino)-1-(5-(t
+    8VOJ      3.77  A1ACV 34       0.62       The Cryo-EM structure of LSD1-CoREST-HDAC1 in complex with
+    5ICN       3.3    IHP 36       0.58       HDAC1:MTA1 in complex with inositol-6-phosphate and a nove
+    6Z2J       4.0    IHP 36       0.58       The structure of the dimeric HDAC1/MIDEAS/DNTTIP1 MiDAC de
+    6Z2K       4.5    IHP 36       0.58       The structure of the tetrameric HDAC1/MIDEAS/DNTTIP1 MiDAC
+    7AO8       4.5    IHP 36       0.58       Structure of the MTA1/HDAC1/MBD2 NURD deacetylase complex
+    7AO9       6.1    IHP 36       0.58       Structure of the core MTA1/HDAC1/MBD2 NURD deacetylase com
+    7AOA      19.4    IHP 36       0.58       Structure of the extended MTA1/HDAC1/MBD2/RBBP4 NURD deace
+
+######## P51677: 실험구조 1건
+    공결정 리간드(중원자>=15)를 가진 구조 없음
+
+######## Q9NPD5: 실험구조 1건
+    후보 중원자 52 기준, 리간드 크기가 맞는 순서 상위 8건
+    PDB        해상도    리간드 중원자        비율  변이/제목
+    8PG0      2.97    CLR 28       1.86       Human OATP1B3
