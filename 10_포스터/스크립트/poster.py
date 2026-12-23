@@ -299,14 +299,30 @@ y = block(sl, C3, y, COLW, [
 ])
 print('3단 끝 %.1f cm   (한계 %.1f)' % (y, BODY_BOT))
 
+# ---- 2단 아래 빈자리에 재현 안내 ----
+_qb = sl.shapes.add_textbox(Cm(C2), Cm(111.6), Cm(COLW), Cm(5.0))
+_qf = _qb.text_frame; _qf.word_wrap = True
+_qf.margin_left = _qf.margin_right = _qf.margin_top = _qf.margin_bottom = 0
+for _i, (_t, _b, _s, _c) in enumerate((
+        ('재현용 Colab 노트북', True, 17, NAVY),
+        ('PDB 내려받기부터 도킹·PLIP·그림까지 이 노트북 하나로 다시 만들어진다. '
+         'Vina seed 42 · exhaustiveness 32 고정.', False, 14, INK),
+        ('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
+         '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False, 13, NAVY))):
+    _p = _qf.paragraphs[0] if _i == 0 else _qf.add_paragraph()
+    _p.line_spacing = 1.14
+    if _i: _p.space_before = Pt(6)
+    _r = _p.add_run(); _r.text = _t
+    _r.font.size = Pt(_s); _r.font.bold = _b
+    _r.font.name = '맑은 고딕'; _r.font.color.rgb = _c
+print('2단 아래 재현 안내 넣음')
+
 # ---- 맨 아래 한 줄: 코드와 자료를 어디서 볼 수 있는지 ----
 _tb = sl.shapes.add_textbox(Cm(MARGIN), Cm(117.75), Cm(W - MARGIN * 2), Cm(0.9))
 _tf = _tb.text_frame
 _tf.margin_left = _tf.margin_right = _tf.margin_top = _tf.margin_bottom = 0
 _pp = _tf.paragraphs[0]
-for _t, _b, _s in (('재현용 Colab  ', True, 13),
-                   ('(링크 준비 중)      ', False, 13),
-                   ('AI 활용·검증 — ', True, 10),
+for _t, _b, _s in (('AI 활용·검증 — ', True, 10),
                    ('구조 예측 SIRIUS, 정리·코드는 생성형 AI. 숫자는 전부 원본에서 '
                     '다시 계산하고 인용은 원문을 확인했다.', False, 10)):
     _r = _pp.add_run(); _r.text = _t
