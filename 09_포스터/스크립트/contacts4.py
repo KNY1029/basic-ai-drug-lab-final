@@ -62,7 +62,7 @@ RES = [r for r in DATA if any(DATA[r].get(k) for k, _ in ROWS)]
 SHARED = {r for r in DATA if DATA[r].get('O') and DATA[r].get('B')}
 print('표에서 뽑은 공유 잔기 %d개: %s' % (len(SHARED), ', '.join(sorted(SHARED))))
 
-fig, ax = plt.subplots(figsize=(17.0, 4.2))
+fig, ax = plt.subplots(figsize=(17.0, 6.0))
 for i, (key, label) in enumerate(ROWS):
     for j, r in enumerate(RES):
         v = DATA[r].get(key)

@@ -25,6 +25,25 @@ print('B %s / A %s' % (Chem.rdMolDescriptors.CalcMolFormula(b),
 # 1) B의 2D 좌표를 먼저 정하고, A를 그 좌표에 맞춘다 → 같은 방향으로 보인다
 rdDepictor.SetPreferCoordGen(True)
 rdDepictor.Compute2DCoords(b)
+# 그림 6 과 같은 방향으로 놓는다. 같은 분자가 두 그림에서 다르게 놓이면
+# 같은 것인지 알아보기 어렵다. 그림 6 은 도킹 포즈에서 읽은 분자를 그리므로
+# 원자 차례가 SMILES 와 다르고, 그래서 배치도 다르게 나온다. 여기서도 같은
+# 방법으로 본을 만들어 거기에 맞춘다. 방향을 정하는 쪽은 그림 6 이다.
+_CPLX = '../run3/out/docking_complex_for_PLIP.pdb'
+try:
+    _blk = ''.join(l for l in open(_CPLX)
+                   if l.startswith('HETATM') and l[17:20].strip() == 'LIG')
+    _raw = Chem.MolFromPDBBlock(_blk, removeHs=True, sanitize=False)
+    _ref = AllChem.AssignBondOrdersFromTemplate(Chem.MolFromSmiles(SMI_B), _raw)
+    # 그림 6 은 coordgen 을 켜지 않는다. 같은 알고리즘으로 놓아야 같은
+    # 배치가 나오므로 본을 만드는 동안만 끈다.
+    rdDepictor.SetPreferCoordGen(False)
+    AllChem.Compute2DCoords(_ref)
+    rdDepictor.SetPreferCoordGen(True)
+    rdDepictor.GenerateDepictionMatching2DStructure(b, _ref, acceptFailure=True)
+    print('그림 6 과 같은 방향으로 맞춤')
+except Exception as _e:
+    print('   (!) 그림 6 배치를 못 만들었다 — 기본 배치로 간다: %s' % _e)
 rdDepictor.GenerateDepictionMatching2DStructure(a, b, acceptFailure=True)
 mcs = a.GetSubstructMatch(b)
 print('A 안에서 B와 겹치는 원자 %d개 / B 전체 %d개' % (len(mcs), b.GetNumAtoms()))
