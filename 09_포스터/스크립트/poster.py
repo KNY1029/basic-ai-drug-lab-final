@@ -300,6 +300,18 @@ y = block(sl, C3, y, COLW, [
 print('3단 끝 %.1f cm   (한계 %.1f)' % (y, BODY_BOT))
 
 # ---- 2단 아래 빈자리에 재현 안내 ----
+# 드라이브 사본 주소. Colab 에서 '파일 > 드라이브에 사본 저장' 한 뒤
+# 주소창의 colab.research.google.com/drive/... 를 아래에 넣으면 된다.
+# 비워 두면 그 줄이 아예 나오지 않는다. 공유는 '링크가 있는 모든 사용자 - 뷰어'.
+DRIVE_URL = ''
+
+_links = [('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
+           '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False, 13, NAVY)]
+if DRIVE_URL:
+    _links.append((DRIVE_URL.replace('https://', ''), False, 13, NAVY))
+else:
+    print('   (!) DRIVE_URL 이 비어 있다 — 드라이브 줄은 넣지 않았다')
+
 _qb = sl.shapes.add_textbox(Cm(C2), Cm(111.6), Cm(COLW), Cm(5.0))
 _qf = _qb.text_frame; _qf.word_wrap = True
 _qf.margin_left = _qf.margin_right = _qf.margin_top = _qf.margin_bottom = 0
@@ -307,11 +319,10 @@ for _i, (_t, _b, _s, _c) in enumerate((
         ('재현용 Colab 노트북', True, 17, NAVY),
         ('PDB 내려받기부터 도킹·PLIP·그림까지 이 노트북 하나로 다시 만들어진다. '
          'Vina seed 42 · exhaustiveness 32 고정.', False, 14, INK),
-        ('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
-         '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False, 13, NAVY))):
+        *_links)):
     _p = _qf.paragraphs[0] if _i == 0 else _qf.add_paragraph()
     _p.line_spacing = 1.14
-    if _i: _p.space_before = Pt(6)
+    if _i: _p.space_before = Pt(6 if _i < 2 else 2)
     _r = _p.add_run(); _r.text = _t
     _r.font.size = Pt(_s); _r.font.bold = _b
     _r.font.name = '맑은 고딕'; _r.font.color.rgb = _c
