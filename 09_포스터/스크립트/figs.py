@@ -12,9 +12,23 @@ plt.rcParams['axes.unicode_minus'] = False
 NAVY, BLUE, GREY, RED = '#1D4E4B', '#99BBB4', '#9aa7b4', '#A44A28'
 BIG, MED, SML = 30, 26, 22
 
+# ── 숫자는 전부 표에서 읽는다. 여기에 손으로 적지 않는다 ───────────────
+SUM = pd.read_csv('../run3/out/docking_summary.csv', encoding='utf-8-sig')
+SUM = SUM.set_index(SUM.columns[0])
+BOX = pd.read_csv('../run3/out/box_rmsd.csv', encoding='utf-8-sig')
+BOX = BOX.set_index(BOX.columns[0])
+
+def vina(job):   return float(SUM.loc[job, 'Vina (kcal/mol)'])
+def cdist(job):  return float(SUM.loc[job, '기준중심거리 (A)'])
+def xrmsd(job):  return float(SUM.loc[job, '결정과 RMSD (A)'])
+def brmsd(lig):  return float(BOX.loc[lig, '26A-34A 포즈 RMSD (A)'])
+
+J_O90, J_O34 = 'O90 재도킹 26 A (검증)', 'O90 재도킹 34 A (검증)'
+J_B, J_A = 'Tryprostatin B 26 A', 'Tryprostatin A 26 A (유사체)'
+
 # ---------- 그림 4: 도킹 점수 ----------
 labels = ['O90\n(공결정 작용제)', 'Tryprostatin B\n(후보)', 'Tryprostatin A\n(유사체)']
-vals = [-10.436, -10.225, -9.997]
+vals = [vina(J_O90), vina(J_B), vina(J_A)]
 fig, ax = plt.subplots(figsize=(10.5, 7.6))
 bars = ax.bar(labels, vals, color=[GREY, NAVY, BLUE], width=0.58,
               edgecolor='white', linewidth=2)
@@ -32,9 +46,10 @@ fig.tight_layout(); fig.savefig('img/p_scores.png', dpi=170); plt.close(fig)
 # ---------- 그림 3: 재도킹 검증 ----------
 fig, axes = plt.subplots(1, 3, figsize=(21.0, 6.6))
 ax = axes[0]
-b = ax.bar(['상자 26 Å','상자 34 Å'], [0.852, 0.888], color=NAVY, width=0.5,
+_rd = [xrmsd(J_O90), xrmsd(J_O34)]
+b = ax.bar(['상자 26 Å','상자 34 Å'], _rd, color=NAVY, width=0.5,
            edgecolor='white', linewidth=2)
-for bb, v in zip(b, [0.852, 0.888]):
+for bb, v in zip(b, _rd):
     ax.text(bb.get_x()+bb.get_width()/2, v+0.06, '%.3f' % v, ha='center',
             fontsize=BIG, fontweight='bold', color=NAVY)
 ax.axhline(2.0, color=RED, ls='--', lw=3)
@@ -46,7 +61,7 @@ for s in ('top','right'): ax.spines[s].set_visible(False)
 
 ax = axes[1]
 names = ['O90\n(재도킹)', 'Tryprostatin B\n(후보)', 'Tryprostatin A\n(유사체)']
-d = [0.37, 2.58, 1.42]
+d = [cdist(J_O90), cdist(J_B), cdist(J_A)]
 b = ax.bar(names, d, color=[GREY, NAVY, BLUE], width=0.46, edgecolor='white', linewidth=2)
 for bb, v in zip(b, d):
     ax.text(bb.get_x()+bb.get_width()/2, v+0.07, '%.2f' % v, ha='center',
@@ -61,7 +76,7 @@ for s in ('top','right'): ax.spines[s].set_visible(False)
 # (값은 실행된 노트북 출력에서 가져온 26 Å 포즈와 34 Å 포즈 사이의 RMSD)
 ax = axes[2]
 nm3 = ['O90\n(재도킹)', 'Tryprostatin B\n(후보)', 'Tryprostatin A\n(유사체)']
-r3 = [0.742, 0.110, 0.079]
+r3 = [brmsd('O90_redock'), brmsd('TryprostatinB'), brmsd('TryprostatinA')]
 b = ax.bar(nm3, r3, color=[GREY, NAVY, BLUE], width=0.46, edgecolor='white', linewidth=2)
 for bb, v in zip(b, r3):
     ax.text(bb.get_x()+bb.get_width()/2, v+0.022, '%.3f' % v, ha='center',
@@ -76,9 +91,9 @@ fig.tight_layout(w_pad=5.5); fig.savefig('img/p_valid.png', dpi=170); plt.close(
 
 # 그림에 적어 넣은 숫자를 남긴다. 검사가 원본과 맞는지 되짚는다.
 import json as _json
-_json.dump({'재도킹_RMSD_Å': {'26 A': 0.852, '34 A': 0.888},
-            '공결정중심까지_Å': {'O90': 0.37, '후보': 2.58, '유사체': 1.42},
-            '상자간_포즈RMSD_Å': {'O90': 0.742, '후보': 0.110, '유사체': 0.079}},
+_json.dump({'재도킹_RMSD_Å': {'26 A': _rd[0], '34 A': _rd[1]},
+            '공결정중심까지_Å': dict(zip(('O90','후보','유사체'), d)),
+            '상자간_포즈RMSD_Å': dict(zip(('O90','후보','유사체'), r3))},
            open('img/_fignums_valid.json', 'w', encoding='utf-8'),
            ensure_ascii=False, indent=1)
 
@@ -90,7 +105,11 @@ M = np.zeros((len(cols), len(res)))
 for i, c in enumerate(cols):
     for j, v in enumerate(df[c].fillna('')):
         if str(v).strip(): M[i, j] = 1
-SHARED = {'PHE257','LEU260','ALA261','LEU299','PHE315','HIS421'}
+# 공유 잔기도 표에서 뽑는다. O90 칸과 후보 칸이 둘 다 찬 줄이다.
+_o, _b = cols[0], cols[1]
+SHARED = {str(r) for r, vo, vb in zip(res, df[_o].fillna(''), df[_b].fillna(''))
+          if str(vo).strip() and str(vb).strip()}
+print('표에서 뽑은 공유 잔기 %d개: %s' % (len(SHARED), ', '.join(sorted(SHARED))))
 fig, ax = plt.subplots(figsize=(17.0, 5.2))
 ax.imshow(M, aspect='auto', cmap='Blues', vmin=0, vmax=1.5)
 ax.set_xticks(range(len(res)))

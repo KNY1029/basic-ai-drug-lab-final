@@ -6,8 +6,14 @@ from pathlib import Path
 CPLX   = Path('../run3/out/docking_complex_for_PLIP.pdb')
 XTAL   = Path('../run3/out/crystal_O90.pdb')
 OUT    = Path('img/p_pose3d.png')
-SHARED = [257, 260, 261, 299, 315, 421]        # 공결정 작용제와 공유하는 6개
-OTHER  = [254, 258, 302, 326, 331, 335, 339, 428]   # 후보만의 나머지 접촉 잔기
+# 두 목록 모두 PLIP 표에서 뽑는다. 손으로 적지 않는다.
+import csv as _csv, io as _io
+with _io.open('plip_table_4.csv', encoding='utf-8-sig') as _f:
+    _rows = [r for r in _csv.reader(_f)][1:]
+_num = lambda t: int(''.join(c for c in t if c.isdigit()))
+SHARED = sorted(_num(r[0]) for r in _rows if r[1].strip() and r[2].strip())
+OTHER  = sorted(_num(r[0]) for r in _rows if r[2].strip() and not r[1].strip())
+print('공유 %d개 %s / 후보만 %d개 %s' % (len(SHARED), SHARED, len(OTHER), OTHER))
 
 cplx = CPLX.read_text()
 # 결정 구조에서 O90만 뽑는다
@@ -136,13 +142,26 @@ def shoot(name, w, h, show_o90):
     f = Path('pose3d_%s.html' % name)
     f.write_text(page, encoding='utf-8')
     out = Path('img/_pose_%s.png' % name).resolve()
-    cmd = [EDGE, '--headless=new', '--disable-gpu', '--no-sandbox',
+    cmd = [EDGE, '--headless=new', '--no-sandbox',
+           # 3Dmol.js 는 WebGL 로 그린다. 그래픽 카드가 없는 자리에서는 크롬이
+           # 소프트웨어 WebGL 을 막아 두어, 틀과 글자만 남고 분자가 비어 버린다.
+           # 종료코드는 0 이고 파일도 생기므로 겉으로는 성공처럼 보인다.
+           '--enable-unsafe-swiftshader', '--use-gl=angle',
+           '--use-angle=swiftshader', '--enable-webgl',
            '--hide-scrollbars', '--force-device-scale-factor=1',
-           '--window-size=%d,%d' % (w, h), '--virtual-time-budget=25000',
+           '--window-size=%d,%d' % (w, h), '--virtual-time-budget=30000',
            '--screenshot=' + str(out),
            'file:///' + str(f.resolve()).replace('\\', '/')]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
-    print('  %-6s Edge %d  생성 %s' % (name, r.returncode, out.exists()))
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+    print('  %-6s 종료코드 %d  생성 %s' % (name, r.returncode, out.exists()))
+    assert out.exists(), (r.stdout or '') + (r.stderr or '')
+    # 파일이 생겼다고 그려진 것은 아니다. 내용이 비었는지 본다.
+    import numpy as _np
+    from PIL import Image as _Im
+    _g = _np.asarray(_Im.open(out).convert('L'))
+    _ink = float((_g < 240).mean())
+    print('    잉크 비율 %.3f' % _ink)
+    assert _ink > 0.02, '%s 가 비었다. WebGL 이 그려지지 않았다.' % out.name
     return out
 
 # 메인 — 후보 하나만. 겹쳐 보기는 작은 그림으로 따로.
@@ -182,7 +201,11 @@ ax.text(ix + 6, iy - 10, 'O90(주황)과 겹쳐 본 것',
 
 ax.text(14, TOP/2, 'Tryprostatin B – LXRα 결합 포켓 (3IPS 체인 A)',
         fontsize=31, fontweight='bold', color='#1D4E4B', va='center')
-ax.text(W - 14, TOP/2, 'Vina  -10.225 kcal/mol',
+# 점수는 Vina 로그에서 읽는다. 손으로 적지 않는다.
+_SC = float([l for l in open('../gh/분석과정/09도킹3IPS/TryprostatinB집중26.log',
+                            encoding='utf-8', errors='ignore')
+             if l.strip().startswith('1 ')][0].split()[1])
+ax.text(W - 14, TOP/2, 'Vina  %.3f kcal/mol' % _SC,
         fontsize=27, color='#595959', va='center', ha='right')
 
 handles = [

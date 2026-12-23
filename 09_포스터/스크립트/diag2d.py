@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Tryprostatin B - LXRa 2D 상호작용 다이어그램 (PLIP 결과 기반)"""
 import xml.etree.ElementTree as ET
+import io
 import numpy as np, math
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -18,7 +19,13 @@ plt.rcParams['axes.unicode_minus'] = False
 CPLX = '../run3/out/docking_complex_for_PLIP.pdb'
 XML  = '../run3/out/out_docking_complex_for_PLIP/docking_complex_for_PLIP_report.xml'
 SMI  = 'CC(=CCC1=C(C2=CC=CC=C2N1)C[C@H]3C(=O)N4CCC[C@H]4C(=O)N3)C'
-SHARED = {257, 260, 261, 299, 315, 421}      # O90 결정 포즈와 공유하는 잔기
+# 공유 잔기는 PLIP 표에서 뽑는다. O90 칸과 후보 칸이 둘 다 찬 줄이다.
+import csv as _csv
+with io.open('plip_table_4.csv', encoding='utf-8-sig') as _f:
+    _rows = list(_csv.reader(_f))
+SHARED = {int(''.join(c for c in r[0] if c.isdigit()))
+          for r in _rows[1:] if r[1].strip() and r[2].strip()}
+print('표에서 뽑은 공유 잔기 %d개: %s' % (len(SHARED), sorted(SHARED)))
 
 # 1) 복합체에서 리간드 원자(번호, 좌표)를 읽는다
 serials, coords = [], []

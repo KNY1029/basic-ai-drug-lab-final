@@ -58,7 +58,9 @@ ROWS = [('O', 'O90 공결정 (실측)'),
         ('A', 'Tryprostatin A  유사체')]
 # 세 리간드 중 아무도 닿지 않는 잔기는 칸만 비어 남으므로 뺀다.
 RES = [r for r in DATA if any(DATA[r].get(k) for k, _ in ROWS)]
-SHARED = {'PHE257', 'LEU260', 'ALA261', 'LEU299', 'PHE315', 'HIS421'}  # 후보 ∩ O90
+# 표에서 뽑는다. O90 칸과 후보 칸이 둘 다 찬 줄이 공유 잔기다.
+SHARED = {r for r in DATA if DATA[r].get('O') and DATA[r].get('B')}
+print('표에서 뽑은 공유 잔기 %d개: %s' % (len(SHARED), ', '.join(sorted(SHARED))))
 
 fig, ax = plt.subplots(figsize=(17.0, 4.2))
 for i, (key, label) in enumerate(ROWS):

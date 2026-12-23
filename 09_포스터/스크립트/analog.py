@@ -128,8 +128,8 @@ label(PAD, PAD + PH + 46, PW,
       '후보  Tryprostatin B', 'C21H25N3O2', fn2, fs2)
 label(PW + PAD * 2, PAD + PH + 46, PW,
       '유사체  Tryprostatin A', 'C22H27N3O3', fn2, fs2)
-dr.text((PW + PAD * 2, PAD + PH + 88),
-        'LXRα 직접 결합 실험이 있는 물질 (SPR Kd 10.2 nM)',
-        font=fs2, fill=GY)
+_t2 = 'LXRα 직접 결합 실험이 있는 물질 (SPR Kd 10.2 nM)'
+dr.text((PW + PAD * 2 + (PW - dr.textlength(_t2, font=fs2)) / 2, PAD + PH + 88),
+        _t2, font=fs2, fill=GY)
 out.save('img/figB_analog.png')
 print('저장: img/figB_analog.png', out.size)
