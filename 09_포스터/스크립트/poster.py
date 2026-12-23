@@ -177,14 +177,14 @@ if DRIVE_URL:
                    (DRIVE_URL.replace('https://', ''), False, INK)], 11, 1.12, 2, 0))
 else:
     print('   (!) DRIVE_URL 이 비어 있다 — 드라이브 줄은 넣지 않았다')
-y = block(sl, C1, y + 0.6, COLW, _rows)
+# 재현 노트북 링크는 하단 오른쪽에 배치한다.
 
 assert y < BODY_BOT, '1단이 넘쳤다 (%.1f > %.1f). 드라이브 줄을 넣을 \n자리가 없으면 위 내용을 줄여야 한다.' % (y, BODY_BOT)
 print('1단 끝 %.1f cm' % y)
 
 # =====================  2단  =====================
 y = BODY_TOP
-y = section(sl, C2, y, COLW, '재료 및 방법', '⑤', gap=0)
+y = section(sl, C2, y, COLW, '재료 및 방법', '⑤')
 y = block(sl, C2, y, COLW, [
   ([('시료. ', True, NAVY),
     ('북한산 백운대 코스 화강암 지형 옆(채집지점 24)의 토양에서 분리한 미생물 '
@@ -207,7 +207,8 @@ y = pic(sl, 'img/p_sample.png', C2, y, COLW,
         '그림 3. (가) 시료를 채집한 지점. (나) 후보 선별 경로 — 각 단계를 지난 물질 수.', cap_size=14) + 0.2
 y = section(sl, C2, y, COLW, '재도킹 검증 — 방법이 맞는가', '⑥')
 y = pic(sl, 'img/p_valid.png', C2, y, COLW,
-        '그림 4. 공결정 리간드 O90을 같은 설정으로 다시 도킹한 결과.', cap_size=14) + 0.6
+        '그림 4. 공결정 리간드 O90을 같은 설정으로 다시 도킹한 결과.',
+        cap_size=14, scale=0.82) + 0.42
 y = table(sl, C2, y, COLW, ['검증 항목', '26 Å', '34 Å'],
   [['결정 좌표와 RMSD', '0.852 Å', '0.888 Å'],
    ['기준 중심까지 거리', '0.37 Å', '0.33 Å'],
@@ -227,7 +228,7 @@ y = table(sl, C2, y, COLW, ['리간드 (상자)', 'Vina', '중심거리', '4 Å'
   [10.8, 6.0, 5.4, 5.2], fs=15.5, hfs=15.5, rh=1.35, hh=1.4) + 0.4
 y = pic(sl, 'img/p_pose3d.png', C2, y, COLW,
         '그림 5. 후보의 도킹 최상위 포즈. 자주색이 O90과 공유하는 잔기 6개.',
-        cap_size=14, scale=0.86) + 0.2
+        cap_size=14, scale=1.0) + 0.2
 y = block(sl, C2, y, COLW, [
   ('• 후보의 모든 중원자(26/26)가 공결정 리간드에서 4 Å 이내다. 26 Å 상자 결과이며 '
    '34 Å으로 넓혀도 같은 포즈다 (RMSD 0.110 Å).', SB, 1.1, 0, 0),
@@ -237,10 +238,10 @@ print('2단 끝 %.1f cm' % y)
 
 # =====================  3단  =====================
 y = BODY_TOP
-y = section(sl, C3, y, COLW, '상호작용 분석 (PLIP)', '⑧', gap=0)
+y = section(sl, C3, y, COLW, '상호작용 분석 (PLIP)', '⑧')
 y = pic(sl, 'img/p_2d_interaction.png', C3, y, COLW,
         '그림 6. 후보의 PLIP 접촉 15건(잔기 14개). 색은 상호작용 종류, 진한 테두리는 O90과 공유하는 잔기 6개.',
-        cap_size=14, scale=0.90) + 0.2
+        cap_size=14, scale=1.12) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('작용 스위치 His421. ', True, NAVY),
     ('His421–Trp443은 LXR을 켜는 자리다 (Williams 외 2003). 공결정 작용제와 후보는 '
@@ -260,7 +261,7 @@ y = pic(sl, 'img/p_contacts4.png', C3, y, COLW,
         '그림 7. 세 리간드의 접촉 잔기 비교 (최상위 포즈). 검은 테두리는 후보가 공결정과 '
         '공유하는 6개 — Phe257 · Leu260 · Ala261 · Leu299 · Phe315 · His421. '
         '칸의 글자는 상호작용 종류다.',
-        cap_size=14, scale=1.0) + 0.2
+        cap_size=14, scale=0.82) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('접촉 잔기 수 ', True, NAVY),
     ('O90 8 · 후보 14 · 유사체 11,  ', False, INK),
@@ -301,6 +302,7 @@ print('   (참고문헌 앞 %.1f cm)' % y)
 # 참고문헌은 ⑩ 바로 뒤에 붙인다. 맨 아래에 고정해 두면 그 사이가
 # 구멍으로 남는다. 남는 자리는 단 맨 끝에 모이는 편이 낫다.
 y += 1.6
+y = block(sl, C3, y - 2.9, COLW, _rows, gap_after=0.18)
 y = block(sl, C3, y, COLW, [
   ('참고문헌 및 도구', 15, 1.1, 0, 3),
   ('· Fang Y 외. J Nat Prod. 2024;87:322 (PMID 38334086, 유사체 결합 실험)   '
@@ -319,7 +321,7 @@ print('3단 끝 %.1f cm   (한계 %.1f)' % (y, BODY_BOT))
 
 
 # ---- 맨 아래 한 줄: 코드와 자료를 어디서 볼 수 있는지 ----
-_tb = sl.shapes.add_textbox(Cm(MARGIN), Cm(117.75), Cm(W - MARGIN * 2), Cm(0.9))
+_tb = sl.shapes.add_textbox(Cm(C3), Cm(117.75), Cm(COLW), Cm(0.9))
 _tf = _tb.text_frame
 _tf.margin_left = _tf.margin_right = _tf.margin_top = _tf.margin_bottom = 0
 _pp = _tf.paragraphs[0]
