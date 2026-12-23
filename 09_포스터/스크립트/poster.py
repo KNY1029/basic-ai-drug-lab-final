@@ -86,7 +86,7 @@ for i, (t1, t2, t3) in enumerate(kpis):
 
 # =====================  1단  =====================
 y = BODY_TOP
-y = section(sl, C1, y, COLW, '배경 및 목적', '①')
+y = section(sl, C1, y, COLW, '배경 및 목적', '①', gap=0)
 y = block(sl, C1, y, COLW, [
   # 작은 제목은 14주차 p.16 이 적어 둔 항목 이름을 그대로 쓴다.
   # 묻고 답하는 말투는 나머지 절과 어조가 어긋났다.
@@ -110,7 +110,7 @@ y = block(sl, C1, y, COLW, [
   ([('차별성. ', True, NAVY),
     ('후보 자신에게는 LXRα 자료가 없고 유사체에만 있다 '
      '("유사구조–단백질 결합 보고").', False, INK)], B, 1.12, 0, 6),
-], gap_after=0.5)
+])
 
 y = section(sl, C1, y, COLW, '대상 물질', '②')
 y = pic(sl, 'img/p_chrom.png', C1, y, COLW,
@@ -132,7 +132,7 @@ y = block(sl, C1, y, COLW, [
    SB, 1.12, 0, 5),
   ('후보 분자 전체(중원자 26개)가 유사체 안에 그대로 들어 있고, 유사체는 거기에 '
    '메톡시 하나만 더 달렸다.', SB, 1.1, 0, 0),
-], gap_after=0.62)
+])
 
 y = section(sl, C1, y, COLW, '표적 — LXRα (NR1H3)', '③')
 y = table(sl, C1, y, COLW, ['항목', '내용'],
@@ -170,7 +170,7 @@ print('1단 끝 %.1f cm' % y)
 
 # =====================  2단  =====================
 y = BODY_TOP
-y = section(sl, C2, y, COLW, '재료 및 방법', '⑤')
+y = section(sl, C2, y, COLW, '재료 및 방법', '⑤', gap=0)
 y = block(sl, C2, y, COLW, [
   ([('시료. ', True, NAVY),
     ('북한산 백운대 코스 화강암 지형 옆(채집지점 24)의 토양에서 분리한 미생물 '
@@ -191,9 +191,6 @@ y = table(sl, C2, y, COLW, ['단계', '도구 · 설정'],
   [7.0, 20.4], fs=15, hfs=15.5, rh=1.16, hh=1.3) + 0.45
 y = pic(sl, 'img/p_sample.png', C2, y, COLW,
         '그림 3. (가) 시료를 채집한 지점. (나) 후보 선별 경로 — 각 단계를 지난 물질 수.', cap_size=14) + 0.2
-y += 1.0
-
-y += 1.6
 y = section(sl, C2, y, COLW, '재도킹 검증 — 방법이 맞는가', '⑥')
 y = pic(sl, 'img/p_valid.png', C2, y, COLW,
         '그림 4. 공결정 리간드 O90을 같은 설정으로 다시 도킹한 결과.', cap_size=14) + 0.6
@@ -205,9 +202,8 @@ y = table(sl, C2, y, COLW, ['검증 항목', '26 Å', '34 Å'],
 y = block(sl, C2, y, COLW, [
   ([('두 상자 모두 2 Å 기준을 통과했다.', True, NAVY),
     (' 이 설정으로 결정 포즈를 되찾을 수 있다는 뜻이다.', False, INK)], SB, 1.12, 0, 0),
-], gap_after=1.0)
+])
 
-y += 4.6
 y = section(sl, C2, y, COLW, '도킹 결과', '⑦')
 y = table(sl, C2, y, COLW, ['리간드 (상자)', 'Vina', '중심거리', '4 Å'],
   [['O90 재도킹 (검증)', '−10.436', '0.37 Å', '32/32'],
@@ -227,7 +223,7 @@ print('2단 끝 %.1f cm' % y)
 
 # =====================  3단  =====================
 y = BODY_TOP
-y = section(sl, C3, y, COLW, '상호작용 분석 (PLIP)', '⑧')
+y = section(sl, C3, y, COLW, '상호작용 분석 (PLIP)', '⑧', gap=0)
 y = pic(sl, 'img/p_2d_interaction.png', C3, y, COLW,
         '그림 6. 후보의 PLIP 접촉 15건(잔기 14개). 색은 상호작용 종류, 진한 테두리는 O90과 공유하는 잔기 6개.',
         cap_size=14, scale=0.90) + 0.2
@@ -262,9 +258,8 @@ y = block(sl, C3, y, COLW, [
   ([('겹치는 잔기 수는 최상위 포즈 하나만 본 값이다. ', True, AMBER),
     ('상위 10개를 보면 유사체도 His421에 닿고, O90조차 재도킹 최상위 포즈에서는 이 '
      '결합을 놓친다(3.66 → 4.42 Å).', True, AMBER)], 15, 1.08, 0, 0),
-], gap_after=1.0)
+])
 
-y += 3.0
 y = section(sl, C3, y, COLW, '이 계산의 한계', '⑨')
 lims = [
  ('물질 미확정', '같은 질량의 다른 구조일 수 있다. 질량분석만으로는 가릴 수 없고 표준품 대조가 필요하다.'),
@@ -274,9 +269,8 @@ lims = [
 ]
 y = block(sl, C3, y, COLW,
   [([('• ' + t + '  ', True, DARK), (d, False, INK)], 15, 1.08, 3, 0) for t, d in lims],
-  gap_after=1.0)
+  )
 
-y += 3.0
 y = section(sl, C3, y, COLW, '결론', '⑩')
 y = block(sl, C3, y, COLW, [
   ('재도킹 검증(RMSD 0.852 Å)을 통과한 조건에서 후보를 도킹한 결과, 모든 중원자가 '
@@ -290,8 +284,11 @@ y = block(sl, C3, y, COLW, [
 ], gap_after=0.3)
 
 print('   (참고문헌 앞 %.1f cm)' % y)
-assert y < BODY_BOT - 7.6, '3단이 참고문헌 자리를 침범했다 (%.1f)' % y
-y = BODY_BOT - 7.6          # 맨 아래에 고정한다
+# 2단의 재현 안내와 3단의 참고문헌은 같은 높이에서 시작한다.
+# 단마다 내용 길이가 달라 끝나는 자리가 다르므로, 아래쪽은 묶어 둔다.
+FOOT_TOP = BODY_BOT - 7.6
+assert y < FOOT_TOP, '3단이 참고문헌 자리를 침범했다 (%.1f)' % y
+y = FOOT_TOP
 y = block(sl, C3, y, COLW, [
   ('참고문헌 및 도구', 15, 1.1, 0, 3),
   ('· Fang Y 외. J Nat Prod. 2024;87:322 (PMID 38334086, 유사체 결합 실험)   '
@@ -321,7 +318,7 @@ if DRIVE_URL:
 else:
     print('   (!) DRIVE_URL 이 비어 있다 — 드라이브 줄은 넣지 않았다')
 
-_qb = sl.shapes.add_textbox(Cm(C2), Cm(111.6), Cm(COLW), Cm(5.0))
+_qb = sl.shapes.add_textbox(Cm(C2), Cm(FOOT_TOP), Cm(COLW), Cm(5.0))
 _qf = _qb.text_frame; _qf.word_wrap = True
 _qf.margin_left = _qf.margin_right = _qf.margin_top = _qf.margin_bottom = 0
 for _i, (_t, _b, _s, _c) in enumerate((

@@ -68,8 +68,15 @@ def rect(slide, x, y, w, h, fill=None, line=None, lw=1.0, shape=MSO_SHAPE.RECTAN
     s.shadow.inherit = False
     return s
 
-def section(slide, x, y, w, title, num=None):
-    """제목 띠를 그리고 본문 시작 y를 돌려준다."""
+SECGAP = 0.7        # 제목 띠 앞 여백. 모든 섹션이 이 값 하나를 쓴다.
+
+
+def section(slide, x, y, w, title, num=None, gap=None):
+    """제목 띠를 그리고 본문 시작 y를 돌려준다.
+
+    띠 앞 여백은 여기서 붙인다. 부르는 쪽에서 저마다 y 를 더하면
+    섹션마다 간격이 달라진다. 단 맨 위 섹션은 gap=0 으로 부른다."""
+    y += SECGAP if gap is None else gap
     H = 1.5 * SCALE
     rect(slide, x, y, w, H, fill=NAVY)
     _, f = tb(slide, x + 0.55, y + 0.05, w - 0.9, H - 0.1, anchor=MSO_ANCHOR.MIDDLE)
