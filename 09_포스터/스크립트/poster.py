@@ -88,13 +88,9 @@ for i, (t1, t2, t3) in enumerate(kpis):
 y = BODY_TOP
 y = section(sl, C1, y, COLW, '배경 및 목적', '①', gap=0)
 y = block(sl, C1, y, COLW, [
-  # 작은 제목은 14주차 p.16 이 적어 둔 항목 이름을 그대로 쓴다.
-  # 묻고 답하는 말투는 나머지 절과 어조가 어긋났다.
-  ([('왜 이 물질인가. ', True, NAVY),
+  ([('후보 선정 논리. ', True, NAVY),
     ('유사체에 실험 근거가 있으면 어느 단백질을 볼지 짐작할 근거가 되고, 정작 그 물질 '
-     '자신은 시험된 적이 없으면 새로 볼 값어치가 있다. 수업 체크 리스트도 '
-     '「유사구조–단백질 실제 결합 보고」를 근거 수준의 한 등급으로 둔다 (14주차 p.7).',
-     False, INK)], B, 1.12, 0, 6),
+     '자신은 시험된 적이 없으면 새로 볼 값어치가 있다.', False, INK)], B, 1.12, 0, 6),
   ([('후보물질을 찾은 배경. ', True, NAVY),
     ('토양 미생물 배양 추출물 BHM24-1의 LC-MS 피크를 SIRIUS로 주석한 뒤, 그 조건에 '
      '맞는 후보를 골랐다.', False, INK)], B, 1.12, 0, 6),
@@ -105,11 +101,11 @@ y = block(sl, C1, y, COLW, [
     ('구조가 가까운 유사체 Tryprostatin A에 인간 LXRα 직접 결합 실험이 있다 '
      '(SPR Kd 10.2 nM).', False, INK)], B, 1.12, 0, 6),
   ([('예상 생리활성 및 연구 질문. ', True, NAVY),
-    ('유사체가 LXRα 작용제로 보고되었으니 후보도 같은 자리에 들어갈까. 들어간다면 '
-     '작용제가 쥐는 잔기를 함께 쥘까.', False, INK)], B, 1.12, 0, 6),
+    ('유사체가 LXRα 작용제로 보고되었으므로, 후보도 같은 자리에 들어가는지와 '
+     '작용제가 쥐는 잔기를 함께 쥐는지를 본다.', False, INK)], B, 1.12, 0, 6),
   ([('차별성. ', True, NAVY),
-    ('후보 자신에게는 LXRα 자료가 없고 유사체에만 있다 '
-     '("유사구조–단백질 결합 보고").', False, INK)], B, 1.12, 0, 6),
+    ('후보 자신에게는 LXRα 자료가 없고 유사체에만 있다.', False, INK)],
+   B, 1.12, 0, 6),
 ])
 
 y = section(sl, C1, y, COLW, '대상 물질', '②')
@@ -166,6 +162,24 @@ y = block(sl, C1, y, COLW, [
    SB, 1.1, 0, 0),
 ], gap_after=0.62)
 
+# ---- 1단 맨 아래에 재현 노트북 주소 ----
+# 드라이브 사본 주소. Colab 에서 '파일 > 드라이브에 사본 저장' 한 뒤
+# 주소창의 colab.research.google.com/drive/... 를 아래에 넣으면 된다.
+# 비워 두면 그 줄이 나오지 않는다. 공유는 '링크가 있는 모든 사용자 - 뷰어'.
+DRIVE_URL = ''
+
+_rows = [([('재현 노트북  ', True, NAVY),
+           ('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
+            '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False, INK)],
+          11, 1.12, 0, 0)]
+if DRIVE_URL:
+    _rows.append(([('드라이브 사본  ', True, NAVY),
+                   (DRIVE_URL.replace('https://', ''), False, INK)], 11, 1.12, 2, 0))
+else:
+    print('   (!) DRIVE_URL 이 비어 있다 — 드라이브 줄은 넣지 않았다')
+y = block(sl, C1, y + 0.6, COLW, _rows)
+
+assert y < BODY_BOT, '1단이 넘쳤다 (%.1f > %.1f). 드라이브 줄을 넣을 \n자리가 없으면 위 내용을 줄여야 한다.' % (y, BODY_BOT)
 print('1단 끝 %.1f cm' % y)
 
 # =====================  2단  =====================
@@ -305,34 +319,6 @@ y = block(sl, C3, y, COLW, [
 ])
 print('3단 끝 %.1f cm   (한계 %.1f)' % (y, BODY_BOT))
 
-# ---- 2단 아래 빈자리에 재현 안내 ----
-# 드라이브 사본 주소. Colab 에서 '파일 > 드라이브에 사본 저장' 한 뒤
-# 주소창의 colab.research.google.com/drive/... 를 아래에 넣으면 된다.
-# 비워 두면 그 줄이 아예 나오지 않는다. 공유는 '링크가 있는 모든 사용자 - 뷰어'.
-DRIVE_URL = ''
-
-_links = [('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
-           '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False, 13, NAVY)]
-if DRIVE_URL:
-    _links.append((DRIVE_URL.replace('https://', ''), False, 13, NAVY))
-else:
-    print('   (!) DRIVE_URL 이 비어 있다 — 드라이브 줄은 넣지 않았다')
-
-_qb = sl.shapes.add_textbox(Cm(C2), Cm(FOOT_TOP), Cm(COLW), Cm(5.0))
-_qf = _qb.text_frame; _qf.word_wrap = True
-_qf.margin_left = _qf.margin_right = _qf.margin_top = _qf.margin_bottom = 0
-for _i, (_t, _b, _s, _c) in enumerate((
-        ('재현용 Colab 노트북', True, 17, NAVY),
-        ('PDB 내려받기부터 도킹·PLIP·그림까지 이 노트북 하나로 다시 만들어진다. '
-         'Vina seed 42 · exhaustiveness 32 고정.', False, 14, INK),
-        *_links)):
-    _p = _qf.paragraphs[0] if _i == 0 else _qf.add_paragraph()
-    _p.line_spacing = 1.14
-    if _i: _p.space_before = Pt(6 if _i < 2 else 2)
-    _r = _p.add_run(); _r.text = _t
-    _r.font.size = Pt(_s); _r.font.bold = _b
-    _r.font.name = '맑은 고딕'; _r.font.color.rgb = _c
-print('2단 아래 재현 안내 넣음')
 
 # ---- 맨 아래 한 줄: 코드와 자료를 어디서 볼 수 있는지 ----
 _tb = sl.shapes.add_textbox(Cm(MARGIN), Cm(117.75), Cm(W - MARGIN * 2), Cm(0.9))
