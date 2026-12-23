@@ -58,16 +58,18 @@ para(f, '덕성여자대학교 약학과 · AI신약학과  |  기초AI신약실
 
 # ---------- KPI 띠 ----------
 KY, KH = 13.45, 6.0
+# 아랫줄은 칸 너비에 맞춰 두 줄로 나온다. 어디서 끊길지를 맡겨 두면
+# 'CSI' 와 '−43.642' 처럼 한 덩어리가 갈라진다. 끊는 자리를 직접 정한다.
 kpis = [('후보 물질', 'Tryprostatin B',
-         'BHM24-1 · RT 6.6 min · m/z 352.2020 · CSI −43.642'),
+         ('BHM24-1 · RT 6.6 min', 'm/z 352.2020 · CSI −43.642')),
         ('표적 단백질', 'LXRα',
-         '유사체 Tryprostatin A가 직접 결합 (SPR Kd 10.2 nM)'),
+         ('유사체 Tryprostatin A가 직접 결합', '(SPR Kd 10.2 nM)')),
         ('후보의 결합 에너지', '−10.225 kcal/mol',
-         '공결정 작용제 −10.436 · 상자 26 Å'),
+         ('공결정 작용제 −10.436', '상자 26 Å')),
         ('후보가 포켓에 들어간 정도', '26 / 26',
-         '후보의 모든 중원자가 공결정 리간드에서 4 Å 이내'),
+         ('후보의 모든 중원자가', '공결정 리간드에서 4 Å 이내')),
         ('작용제와 공유 잔기', '6개',
-         'Phe257 · Leu260 · Ala261 · Leu299 · Phe315 · His421')]
+         ('Phe257 · Leu260 · Ala261', 'Leu299 · Phe315 · His421'))]
 kw = (W - 2*MARGIN - 4*0.55) / 5
 for i, (t1, t2, t3) in enumerate(kpis):
     x = MARGIN + i * (kw + 0.55)
@@ -78,8 +80,9 @@ for i, (t1, t2, t3) in enumerate(kpis):
          space_before=0, space_after=9)
     para(f, t2, size=22, bold=True, color=NAVY, align=PP_ALIGN.CENTER,
          space_before=0, space_after=9, line=1.05)
-    para(f, t3, size=13, color=INK, align=PP_ALIGN.CENTER,
-         space_before=0, space_after=0, line=1.12)
+    for j, _ln in enumerate(t3 if isinstance(t3, tuple) else (t3,)):
+        para(f, _ln, size=13, color=INK, align=PP_ALIGN.CENTER,
+             space_before=0, space_after=0, line=1.12)
 
 # =====================  1단  =====================
 y = BODY_TOP

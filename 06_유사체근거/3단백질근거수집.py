@@ -24,7 +24,7 @@ def get(url, cache, tries=3):
             time.sleep(4)
 
 rep = json.loads((OUT / '_similarity_report.json').read_text(encoding='utf-8'))
-SKIP = {'Melbex'}                      # 본인이 IMPDH 근거 보유 -> 1순위
+SKIP = {'Melbex'}                      # 본인이 IMPDH 근거를 이미 가졌다
 cand_hits, allids = {}, set()
 for name, v in rep.items():
     if name in SKIP:

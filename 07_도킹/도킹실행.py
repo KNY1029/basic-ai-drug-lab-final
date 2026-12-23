@@ -14,12 +14,14 @@
                        Fang Y 외, J Nat Prod 87 (2024) 322, PMID 38334086).
                        같은 조건에서 돌려 후보 점수를 견주는 기준으로 쓴다.
 """
-import subprocess, sys
+import os, shutil, subprocess, sys
 from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 
 ROOT = Path(__file__).parent
-VINA = Path('D:/기초ai신약실습/1112/Lasiodonin/docking/bin/vina.exe')
+# vina 실행 파일은 저장소에 두지 않는다. PATH 에 있으면 그것을 쓰고,
+# 아니면 VINA_EXE 환경변수로 가리킨다.
+VINA = Path(os.environ.get('VINA_EXE') or shutil.which('vina') or 'vina.exe')
 CENTER = (22.135, -15.659, 18.682)
 RECEPTOR = ROOT / '3IPS준비.pdbqt'
 

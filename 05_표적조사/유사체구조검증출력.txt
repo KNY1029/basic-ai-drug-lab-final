@@ -1,26 +1,26 @@
 === 구조 확인 (이름 사용 안 함) ===
-SIRIUS-VerticillinB(1위)        C30H28N6O7S4       InChIKey2D YABFNIMWFFFBHC  전체 YABFNIMWFFFBHC-UHFFFAOYSA-N
-SIRIUS-MelinacidinIII(2위)      C30H28N6O7S4       InChIKey2D OLXORCJJIALLFZ  전체 OLXORCJJIALLFZ-UHFFFAOYSA-N
+SIRIUS-VerticillinB        C30H28N6O7S4       InChIKey2D YABFNIMWFFFBHC  전체 YABFNIMWFFFBHC-UHFFFAOYSA-N
+SIRIUS-MelinacidinIII      C30H28N6O7S4       InChIKey2D OLXORCJJIALLFZ  전체 OLXORCJJIALLFZ-UHFFFAOYSA-N
 PubChem101289788(도킹에 씀)        C30H28N6O7S4       InChIKey2D OLXORCJJIALLFZ  전체 OLXORCJJIALLFZ-HYXJFTEQSA-N
 Chaetocin(CID11657687)         C30H28N6O6S4       InChIKey2D PZPPOCZWRGNKIR  전체 PZPPOCZWRGNKIR-PNVYSBBASA-N
 VerticillinA(CID72710747)      C30H28N6O6S4       InChIKey2D IMGTYEJTVRXGLW  전체 IMGTYEJTVRXGLW-LRESJZTJSA-N
 
 === 2D 골격 일치 여부 ===
-SIRIUS 2위 SMILES의 골격      = OLXORCJJIALLFZ
+MelinacidinIII SMILES의 골격      = OLXORCJJIALLFZ
 기록된 InChIkey2D 열          = OLXORCJJIALLFZ  -> 일치
 도킹에 쓴 PubChem 구조의 골격 = OLXORCJJIALLFZ  -> 일치
-SIRIUS 1위 SMILES의 골격      = YABFNIMWFFFBHC  (기록 YABFNIMWFFFBHC -> 일치)
+VerticillinB SMILES의 골격      = YABFNIMWFFFBHC  (기록 YABFNIMWFFFBHC -> 일치)
 
 === Morgan r=2, 2048bit Tanimoto (입체화학 무시) ===
                                 SIRIUS-Vertici  SIRIUS-Melinac  PubChem1012897  Chaetocin(CID1  VerticillinA(C
-SIRIUS-VerticillinB(1위)                  1.000           0.719           0.719           0.571           0.824
-SIRIUS-MelinacidinIII(2위)                0.719           1.000           1.000           0.783           0.578
+SIRIUS-VerticillinB                  1.000           0.719           0.719           0.571           0.824
+SIRIUS-MelinacidinIII                0.719           1.000           1.000           0.783           0.578
 PubChem101289788(도킹에 씀)                  0.719           1.000           1.000           0.783           0.578
 Chaetocin(CID11657687)                   0.571           0.783           0.783           1.000           0.429
 VerticillinA(CID72710747)                0.824           0.578           0.578           0.429           1.000
 
 === 기록된 값 재현 확인 ===
-SIRIUS 2위 SMILES <-> chaetocin : 0.7833  (기록 0.7833)
+MelinacidinIII SMILES <-> chaetocin : 0.7833  (기록 0.7833)
 도킹 구조          <-> chaetocin : 0.7833
-SIRIUS 1위 SMILES <-> chaetocin : 0.5714
-SIRIUS 1위 SMILES <-> VerticillinA : 0.8235  (기록 0.8235)
+VerticillinB SMILES <-> chaetocin : 0.5714
+VerticillinB SMILES <-> VerticillinA : 0.8235  (기록 0.8235)

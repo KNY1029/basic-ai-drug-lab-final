@@ -46,7 +46,7 @@ for i, name in enumerate(CLEAN, 1):
              'sim': float(m.get('similarity', 0)),
              'ik': ((m.get('molecule_structures') or {}).get('standard_inchi_key') or '')}
             for m in mols]
-    # 후보 본인이 ChEMBL에 있는가 (1순위 위험)
+    # 후보 본인이 ChEMBL에 있는가 (있으면 유사체를 볼 까닭이 없다)
     self_hits = [h for h in hits if h['ik'].split('-')[0] == r['InChIkey2D']]
     report[name] = {'InChIKey2D': r['InChIkey2D'], 'hits': hits, 'self': self_hits,
                     'error': d.get('error') if isinstance(d, dict) else None}

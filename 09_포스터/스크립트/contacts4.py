@@ -20,7 +20,7 @@ SALT = '#F6A623'   # 염다리
 MARK = '#000000'   # 공유 잔기 테두리 — 칸 색 어느 것과도 겹치지 않게 검정
 EMPTY = '#F2F5F8'
 
-# PLIP 1위 포즈 결과 — plipcsv.py가 XML에서 다시 뽑은 표를 그대로 읽는다
+# PLIP 최상위 포즈 결과 — XML 에서 뽑아 둔 표를 그대로 읽는다
 import csv
 KEYS = ['O', 'B', 'A', 'I']
 DATA = {}

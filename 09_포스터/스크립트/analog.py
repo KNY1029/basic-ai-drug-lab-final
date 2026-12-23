@@ -113,7 +113,7 @@ try:
 except OSError:
     fn = fs = fn2 = fs2 = ImageFont.load_default()
 CR, GY = (0x1D, 0x4E, 0x4B), (90, 90, 90)
-# 후보 칸만 테두리로 묶는다. 크기가 같아졌으니 어느 쪽이 후보인지는 이 선이 말해 준다.
+# 후보 칸만 테두리로 묶는다.
 dr.rectangle([PAD - 16, PAD - 16, PAD + PW + 15, PAD + PH + 8],
              outline=CR, width=7)
 
@@ -133,38 +133,3 @@ dr.text((PW + PAD * 2, PAD + PH + 88),
         font=fs2, fill=GY)
 out.save('img/figB_analog.png')
 print('저장: img/figB_analog.png', out.size)
-
-# ── 그림 A : SIRIUS 1위(Deoxybrevianamide E) vs 2위(Tryprostatin B) ──
-SMI_D = 'CC(C)(C=C)C1=C(C2=CC=CC=C2N1)C[C@H]3C(=O)N4CCC[C@H]4C(=O)N3'
-d_ = Chem.MolFromSmiles(SMI_D)
-print('1위 %s / 2위 %s' % (Chem.rdMolDescriptors.CalcMolFormula(d_),
-                          Chem.rdMolDescriptors.CalcMolFormula(b)))
-# 다이케토피페라진-인돌 뼈대를 틀로 삼아 두 그림의 방향을 맞춘다
-core = Chem.MolFromSmarts('c1ccc2[nH]c(cc2c1)')
-rdDepictor.Compute2DCoords(b)
-rdDepictor.GenerateDepictionMatching2DStructure(d_, b, acceptFailure=True)
-# 서로 다른 부분(프레닐기 붙는 방식)만 음영
-m = d_.GetSubstructMatch(Chem.MolFromSmiles('CC(C)(C=C)')) or ()
-m2 = b.GetSubstructMatch(Chem.MolFromSmiles('CC=C(C)C')) or ()
-def bonds_of(mol, idxs):
-    out = []
-    for i in idxs:
-        for nb in mol.GetAtomWithIdx(i).GetNeighbors():
-            if nb.GetIdx() in idxs:
-                bd = mol.GetBondBetweenAtoms(i, nb.GetIdx())
-                if bd and bd.GetIdx() not in out:
-                    out.append(bd.GetIdx())
-    return out
-imd = draw(d_, (), bonds_of(d_, set(m)))
-imb2 = draw(b, (), bonds_of(b, set(m2)))
-out2 = Image.new('RGB', (W*2 + PAD*3, H + CAP + PAD), 'white')
-out2.paste(imd, (PAD, PAD)); out2.paste(imb2, (W + PAD*2, PAD))
-dr2 = ImageDraw.Draw(out2)
-for x0, t1, t2 in ((PAD, 'SIRIUS 1위  Deoxybrevianamide E', 'CSI -26.447'),
-                   (W + PAD*2, 'SIRIUS 2위  Tryprostatin B  (후보)', 'CSI -47.597')):
-    w = dr2.textlength(t1 + '    ' + t2, font=fn)
-    dr2.text((x0 + (W - w)/2, H + PAD + 12), t1, font=fn, fill=(31, 56, 100))
-    dr2.text((x0 + (W - w)/2 + dr2.textlength(t1 + '    ', font=fn),
-              H + PAD + 18), t2, font=fs, fill=(90, 90, 90))
-out2.save('img/figA_isomers.png')
-print('저장: img/figA_isomers.png', out2.size)
