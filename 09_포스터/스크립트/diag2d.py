@@ -107,6 +107,9 @@ P = np.array([[conf.GetAtomPosition(i).x, conf.GetAtomPosition(i).y]
 # 커지고, 단 폭에 맞췄을 때 그림이 더 높아진다 (12.2 -> 14 cm 대).
 d = rdMolDraw2D.MolDraw2DCairo(4700, 4700)
 o = d.drawOptions(); o.bondLineWidth = 22; o.scaleBondWidth = False
+# RDKit 은 원자 글자를 기본 40 px 에서 막는다. 캔버스를 키우면 선만
+# 굵어지고 NH · O 같은 글자는 그대로라 작아 보인다. 막은 것을 푼다.
+o.maxFontSize = -1
 o.additionalAtomLabelPadding = 0.12
 rdMolDraw2D.PrepareAndDrawMolecule(d, mol)
 d.FinishDrawing()
@@ -234,8 +237,12 @@ print('거품이 제 원자 방향에서 틀어진 각도: 최대 %.0f도, 가�
 
 for (rn, rt), info in items:
     idxs = info['idxs'] or [int(np.argmin(np.linalg.norm(pix - cen, axis=1)))]
-    anchor = pix[idxs].mean(axis=0)
     pos = POS[(rn, rt)]
+    # 각도는 닿는 원자들의 가운데로 잡았지만, 선이 가 닿을 곳은 실제
+    # 원자여야 한다. 둘 이상에 닿으면 가운데는 두 원자 사이 빈 자리라
+    # 점선이 허공을 가리킨다 (PHE315). 거품에서 가장 가까운 원자로 간다.
+    anchor = pix[idxs][int(np.argmin(
+        np.linalg.norm(pix[idxs] - pos, axis=1)))]
 
     kind = '수소결합' if '수소결합' in info['kinds'] else sorted(info['kinds'])[0]
     fc, ec = TYPECOL.get(kind, ('#DDDDDD', '#777777'))
