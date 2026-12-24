@@ -242,7 +242,7 @@ y = BODY_TOP
 y = section(sl, C3, y, COLW, '상호작용 분석 (PLIP)', '⑧', gap=0)
 y = pic(sl, 'img/p_2d_interaction.png', C3, y, COLW,
         '그림 6. 후보의 PLIP 접촉 15건(잔기 14개). 색은 상호작용 종류, 진한 테두리는 O90과 공유하는 잔기 6개.',
-        cap_size=AUX) + 0.2
+        cap_size=AUX, scale=0.88) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('작용 스위치 His421. ', True, NAVY),
     ('수용체를 켜진 모양으로 붙잡는 His–Trp 스위치는 LXRβ 구조에서 보고되었다 '
@@ -263,7 +263,7 @@ y = block(sl, C3, y, COLW, [
 y = pic(sl, 'img/p_contacts4.png', C3, y, COLW,
         '그림 7. 세 리간드의 접촉 잔기 비교 (최상위 포즈). 검은 테두리는 후보가 '
         '공결정과 공유하는 6개다. 칸의 글자는 상호작용 종류다.',
-        cap_size=AUX) + 0.2
+        cap_size=AUX, scale=0.92) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('접촉 잔기 수 ', True, NAVY),
     ('O90 8 · 후보 14 · 유사체 11,  ', False, INK),
@@ -321,13 +321,12 @@ y = block(sl, C3, y, COLW, [
   # 한 줄에 하나씩. 가운뎃점으로 이어 붙이면 어디서 끊기는지 몰라
   # 저자와 저널이 엉켜 보인다. 줄 수는 늘지만 한 건씩 눈에 들어온다.
   # 서지는 PubMed 에서 받아 적어 둔 파일에서 만든다. 손으로 옮겨 적으면
-  # 권·호·쪽이 틀려도 모른다. 논문 제목은 포스터에서는 뺀다 — 아홉 건에
-  # 제목을 넣으면 13 cm 가 더 들고, 단에 그만한 자리가 없다. 제목까지
-  # 있는 전체 형식은 노트북 참고문헌 칸에 링크와 함께 있다.
-  *[('· %s 외. %s. %s;%s(%s):%s. PMID %s  (%s)'
-     % (_r['au'], _r['journal'], _r['year'], _r['vol'], _r['issue'],
-        _r['pages'], _r['pmid'], _r['note']), REF, 1.12, 0,
-     4 if _i == len(_REFS) - 1 else 0)
+  # 권·호·쪽이 틀려도 모른다. 논문 제목까지 넣는다 — 무엇을 인용했는지
+  # 제목 없이는 알 수 없다.
+  *[('· %s 외. %s. %s. %s;%s(%s):%s. PMID %s'
+     % (_r['au'], _r['title'].rstrip('.'), _r['journal'], _r['year'],
+        _r['vol'], _r['issue'], _r['pages'], _r['pmid']), REF, 1.08, 0,
+     4 if _i == len(_REFS) - 1 else 2)
     for _i, _r in enumerate(_REFS)],
   ('도구: MZmine · SIRIUS 6.5.4 · RDKit · Meeko 0.8.0 · Vina 1.2.7 · PLIP 3.0.2 · py3Dmol',
    REF, 1.1, 0, 0),
