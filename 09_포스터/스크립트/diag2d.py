@@ -298,8 +298,10 @@ for (rn, rt), info in items:
         # 거리 글씨는 점선이 나가는 쪽의 반대편에 붙인다. 늘 아래에 두면
         # 아래로 내려가는 점선이 글씨를 뚫고 지나간다.
         _sgn = -1.0 if u2[1] < -0.3 else 1.0
-        ax.text(pos[0], pos[1] + _sgn * (RY + 52), '%.2f Å' % min(info['dists']),
-                ha='center', va='center', fontsize=42, color=ec, zorder=5)
+        # 거리는 버블 글자(51)보다 조금만 작게. 42 는 버블 옆에서 너무
+        # 작아 읽히지 않았다.
+        ax.text(pos[0], pos[1] + _sgn * (RY + 56), '%.2f Å' % min(info['dists']),
+                ha='center', va='center', fontsize=46, color=ec, zorder=5)
 
 # ---- 아래쪽 색 견본 범례 (수업 자료와 같은 모양) ----
 used = []
