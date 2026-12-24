@@ -115,7 +115,7 @@ pix = np.array([list(d.GetDrawCoords(i)) for i in range(mol.GetNumAtoms())])
 import PIL.Image as Image
 img = Image.open('img/_lig2d.png')
 W, H = img.size
-PADX, PADT, PADB = 2180, 250, 900
+PADX, PADT, PADB = 2600, 420, 980
 fig = plt.figure(figsize=((W + 2*PADX)/150, (H + PADT + PADB)/150), dpi=150)
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(-PADX, W + PADX); ax.set_ylim(H + PADB, -PADT); ax.axis('off')
@@ -143,6 +143,15 @@ items = sorted(byres.items(),
                                -len(kv[1]['idxs'])))
 from matplotlib.patches import Ellipse
 RX, RY = 300, 205                             # 잔기 타원 반지름(픽셀)
+
+
+def on_mol(q):
+    """거품이 구조 위에 앉는가. 지금까지는 거품끼리만 안 겹치게 보고
+    구조는 보지 않아서, 자리가 빡빡해지면 분자 위로 올라앉았다."""
+    d = (pix - q) / np.array([RX + 150.0, RY + 130.0])
+    return bool((np.einsum('ij,ij->i', d, d) < 1.0).any())
+
+
 placed = []
 for (rn, rt), info in items:
     idxs = info['idxs'] or [int(np.argmin(np.linalg.norm(pix - cen, axis=1)))]
@@ -158,11 +167,17 @@ for (rn, rt), info in items:
         for t in range(150):
             ang = ang0 + (t // 2 + 1) * 0.075 * (1 if t % 2 == 0 else -1)
             q = cen + np.array([math.cos(ang) * 1.52, math.sin(ang) * 0.74]) * r
+            if on_mol(q):
+                continue                       # 구조 위는 아예 후보에서 뺀다
             gap = min((np.linalg.norm(q - z) for z in placed), default=1e9)
             if best is None or gap > best[0]: best = (gap, q)
-            if gap > 790: pos = q; break
+            if gap > 700: pos = q; break
         if pos is not None: break
-    if pos is None: pos = best[1]
+    if pos is None:
+        # 다섯 겹을 다 돌아도 빈 자리가 없으면, 구조를 피한 자리 가운데
+        # 가장 널널한 곳으로. 그런 자리조차 없으면 더 바깥으로 민다.
+        pos = best[1] if best is not None else cen + np.array(
+            [math.cos(ang0) * 1.52, math.sin(ang0) * 0.74]) * (n + 2100)
     placed.append(pos)
 
     kind = '수소결합' if '수소결합' in info['kinds'] else sorted(info['kinds'])[0]

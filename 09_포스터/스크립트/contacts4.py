@@ -62,25 +62,25 @@ RES = [r for r in DATA if any(DATA[r].get(k) for k, _ in ROWS)]
 SHARED = {r for r in DATA if DATA[r].get('O') and DATA[r].get('B')}
 print('표에서 뽑은 공유 잔기 %d개: %s' % (len(SHARED), ', '.join(sorted(SHARED))))
 
-fig, ax = plt.subplots(figsize=(17.0, 6.0))
+fig, ax = plt.subplots(figsize=(17.0, 4.8))
 for i, (key, label) in enumerate(ROWS):
     for j, r in enumerate(RES):
         v = DATA[r].get(key)
         ax.add_patch(Rectangle((j, -i), 1, 1, facecolor=COLOR.get(v, EMPTY),
                                edgecolor='white', linewidth=2.6))
-        if v in SECOND:      # 두 종류가 함께 있는 칸은 위쪽 절반에 수소결합색 띠
-            ax.add_patch(Rectangle((j, -i + 0.62), 1, 0.38, facecolor=SECOND[v],
+        if v in SECOND:      # 두 종류가 함께 있는 칸은 위아래로 반씩 나눈다
+            ax.add_patch(Rectangle((j, -i + 0.5), 1, 0.5, facecolor=SECOND[v],
                                    edgecolor='white', linewidth=2.6))
         # 색만으로 구분하지 않는다. Okabe-Ito는 적록 색각 이상을 위한 팔레트라
         # 청색맹에서는 수소결합(주황)과 pi-스택(자주)이 거의 같은 색이 된다
         # (색 거리 2.7). 글자를 같이 넣으면 색각에 상관없이, 흑백으로 복사해도
         # 읽을 수 있다.
         if v:
-            ax.text(j + 0.5, -i + (0.30 if v in SECOND else 0.5), MARKCH[v],
+            ax.text(j + 0.5, -i + (0.25 if v in SECOND else 0.5), MARKCH[v],
                     ha='center', va='center', fontsize=17, fontweight='bold',
                     color=ink(COLOR.get(v, EMPTY)), zorder=4)
             if v in SECOND:
-                ax.text(j + 0.5, -i + 0.81, MARKCH['b'], ha='center', va='center',
+                ax.text(j + 0.5, -i + 0.75, MARKCH['b'], ha='center', va='center',
                         fontsize=13, fontweight='bold', color=ink(SECOND[v]), zorder=4)
 
 # 후보가 공결정과 공유하는 잔기 열 강조

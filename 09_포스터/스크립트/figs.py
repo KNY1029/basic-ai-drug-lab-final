@@ -44,7 +44,7 @@ ax.set_title('상자 26 Å · exhaustiveness 32 · 동일 조건', fontsize=SML,
 fig.tight_layout(); fig.savefig('img/p_scores.png', dpi=170); plt.close(fig)
 
 # ---------- 그림 3: 재도킹 검증 ----------
-fig, axes = plt.subplots(1, 3, figsize=(21.0, 8.8))
+fig, axes = plt.subplots(1, 3, figsize=(21.0, 7.4))
 ax = axes[0]
 _rd = [xrmsd(J_O90), xrmsd(J_O34)]
 b = ax.bar(['상자 26 Å','상자 34 Å'], _rd, color=NAVY, width=0.5,

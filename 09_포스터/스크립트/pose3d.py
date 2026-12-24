@@ -165,7 +165,7 @@ def shoot(name, w, h, show_o90):
     return out
 
 # 메인 — 후보 하나만. 겹쳐 보기는 작은 그림으로 따로.
-shoot('main', 2200, 1500, False)
+shoot('main', 2200, 1760, False)
 shoot('over', 900, 760, True)
 
 # ── 제목·범례를 붙여 포스터용 그림으로 합성 ──────────────────────────

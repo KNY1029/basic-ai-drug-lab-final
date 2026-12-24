@@ -34,7 +34,7 @@ W = 90.01
 MARGIN, GAP = 2.4, 1.5
 COLW = (W - 2*MARGIN - 2*GAP) / 3
 C1 = MARGIN; C2 = C1 + COLW + GAP; C3 = C2 + COLW + GAP
-BODY_TOP, BODY_BOT = 20.1, 117.6
+BODY_TOP, BODY_BOT = 21.3, 117.6
 S = 1.0          # block 안 글자 기준
 B, SB = 19.5, 17.5   # 본문 / 작은 본문
 
@@ -57,7 +57,7 @@ para(f, '덕성여자대학교 약학과 · AI신약학과  |  기초AI신약실
      size=15, color=GREY, first=True, space_before=0, space_after=0)
 
 # ---------- KPI 띠 ----------
-KY, KH = 13.45, 6.0
+KY, KH = 13.3, 7.1
 # 아랫줄은 칸 너비에 맞춰 두 줄로 나온다. 어디서 끊길지를 맡겨 두면
 # 'CSI' 와 '−43.642' 처럼 한 덩어리가 갈라진다. 끊는 자리를 직접 정한다.
 kpis = [('후보 물질', 'Tryprostatin B',
@@ -75,11 +75,11 @@ for i, (t1, t2, t3) in enumerate(kpis):
     x = MARGIN + i * (kw + 0.55)
     rect(sl, x, KY, kw, KH, fill=LIGHT, line=NAVY, lw=1.75)
     rect(sl, x, KY, kw, 0.5, fill=NAVY)
-    _, f = tb(sl, x + 0.45, KY + 0.95, kw - 0.9, KH - 1.4, align=PP_ALIGN.CENTER)
+    _, f = tb(sl, x + 0.45, KY + 1.25, kw - 0.9, KH - 1.9, align=PP_ALIGN.CENTER)
     para(f, t1, size=14, bold=True, color=GREY, first=True, align=PP_ALIGN.CENTER,
-         space_before=0, space_after=9)
+         space_before=0, space_after=12)
     para(f, t2, size=22, bold=True, color=NAVY, align=PP_ALIGN.CENTER,
-         space_before=0, space_after=9, line=1.05)
+         space_before=0, space_after=12, line=1.05)
     for j, _ln in enumerate(t3 if isinstance(t3, tuple) else (t3,)):
         para(f, _ln, size=13, color=INK, align=PP_ALIGN.CENTER,
              space_before=0, space_after=0, line=1.12)
@@ -162,24 +162,7 @@ y = block(sl, C1, y, COLW, [
    SB, 1.1, 0, 0),
 ], gap_after=0.62)
 
-# ---- 1단 맨 아래에 재현 노트북 주소 ----
-# 드라이브 사본 주소. Colab 에서 '파일 > 드라이브에 사본 저장' 한 뒤
-# 주소창의 colab.research.google.com/drive/... 를 아래에 넣으면 된다.
-# 비워 두면 그 줄이 나오지 않는다. 공유는 '링크가 있는 모든 사용자 - 뷰어'.
-DRIVE_URL = ''
-
-_rows = [([('재현 노트북  ', True, NAVY),
-           ('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
-            '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False, INK)],
-          11, 1.12, 0, 0)]
-if DRIVE_URL:
-    _rows.append(([('드라이브 사본  ', True, NAVY),
-                   (DRIVE_URL.replace('https://', ''), False, INK)], 11, 1.12, 2, 0))
-else:
-    print('   (!) DRIVE_URL 이 비어 있다 — 드라이브 줄은 넣지 않았다')
-y = block(sl, C1, y + 0.6, COLW, _rows)
-
-assert y < BODY_BOT, '1단이 넘쳤다 (%.1f > %.1f). 드라이브 줄을 넣을 \n자리가 없으면 위 내용을 줄여야 한다.' % (y, BODY_BOT)
+assert y < BODY_BOT, '1단이 넘쳤다 (%.1f > %.1f)' % (y, BODY_BOT)
 print('1단 끝 %.1f cm' % y)
 
 # =====================  2단  =====================
@@ -315,13 +298,32 @@ y = block(sl, C3, y, COLW, [
   ('도구: MZmine · SIRIUS 6.5.4 · RDKit · Meeko 0.8.0 · Vina 1.2.7 · PLIP 3.0.2 · py3Dmol',
    12, 1.1, 0, 0),
 ])
+# ---- 3단 참고문헌 뒤에 재현 노트북 주소 ----
+# 드라이브 사본 주소. Colab 에서 '파일 > 드라이브에 사본 저장' 한 뒤
+# 주소창의 colab.research.google.com/drive/... 를 아래에 넣으면 된다.
+# 비워 두면 그 줄이 나오지 않는다. 공유는 '링크가 있는 모든 사용자 - 뷰어'.
+DRIVE_URL = ''
+
+_rows = [([('재현 노트북  ', True, NAVY),
+           ('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
+            '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False, INK)],
+          11, 1.12, 0, 0)]
+if DRIVE_URL:
+    _rows.append(([('드라이브 사본  ', True, NAVY),
+                   (DRIVE_URL.replace('https://', ''), False, INK)], 11, 1.12, 2, 0))
+else:
+    print('   (!) DRIVE_URL 이 비어 있다 — 드라이브 줄은 넣지 않았다')
+y = block(sl, C3, y + 1.0, COLW, _rows)
+
+_AIY = y + 0.7                 # AI 문구는 3단 맨 끝에 붙인다
 print('3단 끝 %.1f cm   (한계 %.1f)' % (y, BODY_BOT))
 
 
 # ---- 맨 아래 한 줄: 코드와 자료를 어디서 볼 수 있는지 ----
-_tb = sl.shapes.add_textbox(Cm(MARGIN), Cm(117.75), Cm(W - MARGIN * 2), Cm(0.9))
+_tb = sl.shapes.add_textbox(Cm(C3), Cm(_AIY), Cm(COLW), Cm(1.8))
 _tf = _tb.text_frame
 _tf.margin_left = _tf.margin_right = _tf.margin_top = _tf.margin_bottom = 0
+_tf.word_wrap = True
 _pp = _tf.paragraphs[0]
 for _t, _b, _s in (('AI 활용·검증 — ', True, 10),
                    ('구조 예측 SIRIUS, 정리·코드는 생성형 AI. 숫자는 전부 원본에서 '
@@ -330,7 +332,7 @@ for _t, _b, _s in (('AI 활용·검증 — ', True, 10),
     _r.font.size = Pt(_s); _r.font.bold = _b
     _r.font.name = '맑은 고딕'
     _r.font.color.rgb = NAVY if _b else INK
-print('맨 아래 링크 줄')
+print('AI 문구 3단 아래 %.1f cm' % _AIY)
 
 prs.save('TryprostatinB_LXRa_최종포스터.pptx')
 print('저장 완료')
