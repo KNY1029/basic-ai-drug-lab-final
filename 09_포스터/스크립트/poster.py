@@ -325,11 +325,15 @@ print('3단 끝 %.1f cm   (한계 %.1f)' % (y, BODY_BOT))
 # 비워 두면 그 줄이 나오지 않는다. 공유는 '링크가 있는 모든 사용자 - 뷰어'.
 DRIVE_URL = ''
 
-_link = [('Colab 노트북 — ', True),
-         ('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
-          '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False)]
+# 주소 글자에는 진짜 링크를 건다. 인쇄물에서는 소용없지만 PDF 나 화면으로
+# 볼 때는 긴 주소를 손으로 옮겨 적지 않아도 된다. (글자, 굵게, 걸 주소)
+_NB_URL = ('https://colab.research.google.com/github/KNY1029/'
+           'basic-ai-drug-lab-final/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb')
+_link = [('Colab 노트북 — ', True, None),
+         (_NB_URL.replace('https://', ''), False, _NB_URL)]
 if DRIVE_URL:
-    _link += [('    드라이브 사본 — ', True), (DRIVE_URL.replace('https://', ''), False)]
+    _link += [('    드라이브 사본 — ', True, None),
+              (DRIVE_URL.replace('https://', ''), False, DRIVE_URL)]
 else:
     print('   (!) DRIVE_URL 이 비어 있다 — 드라이브 줄은 넣지 않았다')
 # 바닥 띠가 118.69 cm 에서 시작한다. 두 줄은 그 위에 들어가야 한다.
@@ -337,10 +341,14 @@ _tb = sl.shapes.add_textbox(Cm(MARGIN), Cm(117.05), Cm(W - MARGIN * 2), Cm(0.62)
 _tf = _tb.text_frame
 _tf.margin_left = _tf.margin_right = _tf.margin_top = _tf.margin_bottom = 0
 _pp = _tf.paragraphs[0]
-for _t, _b in _link:
+for _t, _b, _u in _link:
     _r = _pp.add_run(); _r.text = _t
+    if _u:
+        _r.hyperlink.address = _u
     _r.font.size = Pt(11); _r.font.bold = _b
     _r.font.name = '맑은 고딕'
+    # 링크를 걸면 파워포인트가 테마의 링크 색으로 덮어쓴다. 포스터 색을
+    # 지키려고 글자색을 뒤에 다시 박는다.
     _r.font.color.rgb = NAVY if _b else INK
 
 _tb = sl.shapes.add_textbox(Cm(MARGIN), Cm(117.90), Cm(W - MARGIN * 2), Cm(0.62))
