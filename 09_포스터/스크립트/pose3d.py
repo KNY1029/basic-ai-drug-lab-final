@@ -8,7 +8,7 @@ XTAL   = Path('../run3/out/crystal_O90.pdb')
 OUT    = Path('img/p_pose3d.png')
 # 두 목록 모두 PLIP 표에서 뽑는다. 손으로 적지 않는다.
 import csv as _csv, io as _io
-with _io.open('plip_table_4.csv', encoding='utf-8-sig') as _f:
+with _io.open('plip_contacts.csv', encoding='utf-8-sig') as _f:
     _rows = [r for r in _csv.reader(_f)][1:]
 _num = lambda t: int(''.join(c for c in t if c.isdigit()))
 SHARED = sorted(_num(r[0]) for r in _rows if r[1].strip() and r[2].strip())

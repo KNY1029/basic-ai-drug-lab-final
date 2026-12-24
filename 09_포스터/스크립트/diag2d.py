@@ -21,7 +21,7 @@ XML  = '../run3/out/out_docking_complex_for_PLIP/docking_complex_for_PLIP_report
 SMI  = 'CC(=CCC1=C(C2=CC=CC=C2N1)C[C@H]3C(=O)N4CCC[C@H]4C(=O)N3)C'
 # 공유 잔기는 PLIP 표에서 뽑는다. O90 칸과 후보 칸이 둘 다 찬 줄이다.
 import csv as _csv
-with io.open('plip_table_4.csv', encoding='utf-8-sig') as _f:
+with io.open('plip_contacts.csv', encoding='utf-8-sig') as _f:
     _rows = list(_csv.reader(_f))
 SHARED = {int(''.join(c for c in r[0] if c.isdigit()))
           for r in _rows[1:] if r[1].strip() and r[2].strip()}

@@ -24,7 +24,7 @@ EMPTY = '#F2F5F8'
 import csv
 KEYS = ['O', 'B', 'A', 'I']
 DATA = {}
-with io.open('plip_table_4.csv', encoding='utf-8-sig') as f:
+with io.open('plip_contacts.csv', encoding='utf-8-sig') as f:
     for row in csv.DictReader(f):
         cols = [c for c in row if c != '잔기']
         cell = {}

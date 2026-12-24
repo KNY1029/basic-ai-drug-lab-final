@@ -229,7 +229,7 @@ y = BODY_TOP
 y = section(sl, C3, y, COLW, '상호작용 분석 (PLIP)', '⑧', gap=0)
 y = pic(sl, 'img/p_2d_interaction.png', C3, y, COLW,
         '그림 6. 후보의 PLIP 접촉 15건(잔기 14개). 색은 상호작용 종류, 진한 테두리는 O90과 공유하는 잔기 6개.',
-        cap_size=AUX, scale=0.90) + 0.2
+        cap_size=AUX, scale=0.95) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('작용 스위치 His421. ', True, NAVY),
     ('수용체를 켜진 모양으로 붙잡는 His–Trp 스위치는 LXRβ 구조에서 보고되었다 '
@@ -248,21 +248,25 @@ y = block(sl, C3, y, COLW, [
    SB, 1.1, 0, 0),
 ], gap_after=0.7)
 y = pic(sl, 'img/p_contacts4.png', C3, y, COLW,
-        '그림 7. 세 리간드의 접촉 잔기 비교 (최상위 포즈). 검은 테두리는 후보가 공결정과 '
-        '공유하는 6개 — Phe257 · Leu260 · Ala261 · Leu299 · Phe315 · His421. '
-        '칸의 글자는 상호작용 종류다.',
+        '그림 7. 세 리간드의 접촉 잔기 비교 (최상위 포즈). 검은 테두리는 후보가 '
+        '공결정과 공유하는 6개다. 칸의 글자는 상호작용 종류다.',
         cap_size=AUX, scale=1.0) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('접촉 잔기 수 ', True, NAVY),
     ('O90 8 · 후보 14 · 유사체 11,  ', False, INK),
     ('O90과 공유 ', True, NAVY), ('후보 6 · 유사체 4', False, INK)],
+   SB, 1.12, 0, 3),
+  # 어떤 종류의 상호작용이 몇 건인지는 그림 7 의 범례에만 있었다.
+  # 그림을 못 읽어도 알 수 있게 글로도 적는다.
+  ([('상호작용 종류 ', True, NAVY),
+    ('후보 15건은 소수성 14 · 수소결합 1. π-스택과 염다리는 없다.', False, INK)],
    SB, 1.12, 0, 5),
   ([('유사체가 양성 대조다. ', True, NAVY),
     ('LXRα 결합이 실험으로 확인된 물질이다. 둘 다 포켓에 들어갔고 점수로는 구분되지 '
      '않는다 (−10.2 대 −10.0).', False, INK)], SB, 1.1, 0, 5),
   ([('겹치는 잔기 수는 최상위 포즈 하나만 본 값이다. ', True, AMBER),
     ('상위 10개를 보면 유사체도 His421에 닿고, O90조차 재도킹 최상위 포즈에서는 이 '
-     '결합을 놓친다(3.66 → 4.42 Å).', True, AMBER)], 15, 1.08, 0, 0),
+     '결합을 놓친다(3.66 → 4.42 Å).', True, AMBER)], SB, 1.08, 0, 0),
 ])
 
 y = section(sl, C3, y, COLW, '이 계산의 한계', '⑨')
@@ -308,29 +312,38 @@ y = block(sl, C3, y, COLW, [
   ('도구: MZmine · SIRIUS 6.5.4 · RDKit · Meeko 0.8.0 · Vina 1.2.7 · PLIP 3.0.2 · py3Dmol',
    REF, 1.1, 0, 0),
 ])
-# ---- 3단 참고문헌 뒤에 재현 노트북 주소 ----
+print('3단 끝 %.1f cm   (한계 %.1f)' % (y, BODY_BOT))
+
+
+# ---- 맨 아래 두 줄 ----
+# 노트북 주소와 AI 문구는 어느 한 단에 속한 말이 아니라 포스터 전체에
+# 붙는 말이다. 단 안에 두면 3단만 길어지고, 그 자리는 그림 6 이 쓰는 편이
+# 낫다. 아래 띠에는 두 줄이 들어간다.
+#
 # 드라이브 사본 주소. Colab 에서 '파일 > 드라이브에 사본 저장' 한 뒤
 # 주소창의 colab.research.google.com/drive/... 를 아래에 넣으면 된다.
 # 비워 두면 그 줄이 나오지 않는다. 공유는 '링크가 있는 모든 사용자 - 뷰어'.
 DRIVE_URL = ''
 
-_rows = [([('Colab 노트북  ', True, NAVY),
-           ('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
-            '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False, INK)],
-          REF, 1.12, 0, 0)]
+_link = [('Colab 노트북 — ', True),
+         ('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
+          '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False)]
 if DRIVE_URL:
-    _rows.append(([('드라이브 사본  ', True, NAVY),
-                   (DRIVE_URL.replace('https://', ''), False, INK)], REF, 1.12, 2, 0))
+    _link += [('    드라이브 사본 — ', True), (DRIVE_URL.replace('https://', ''), False)]
 else:
     print('   (!) DRIVE_URL 이 비어 있다 — 드라이브 줄은 넣지 않았다')
-y = block(sl, C3, y + 1.0, COLW, _rows)
+# 바닥 띠가 118.69 cm 에서 시작한다. 두 줄은 그 위에 들어가야 한다.
+_tb = sl.shapes.add_textbox(Cm(MARGIN), Cm(117.05), Cm(W - MARGIN * 2), Cm(0.62))
+_tf = _tb.text_frame
+_tf.margin_left = _tf.margin_right = _tf.margin_top = _tf.margin_bottom = 0
+_pp = _tf.paragraphs[0]
+for _t, _b in _link:
+    _r = _pp.add_run(); _r.text = _t
+    _r.font.size = Pt(11); _r.font.bold = _b
+    _r.font.name = '맑은 고딕'
+    _r.font.color.rgb = NAVY if _b else INK
 
-print('3단 끝 %.1f cm   (한계 %.1f)' % (y, BODY_BOT))
-
-
-# ---- 맨 아래 한 줄: 코드와 자료를 어디서 볼 수 있는지 ----
-# AI 문구는 어느 한 단에 속한 말이 아니라 포스터 전체에 붙는 말이다.
-_tb = sl.shapes.add_textbox(Cm(MARGIN), Cm(117.75), Cm(W - MARGIN * 2), Cm(0.9))
+_tb = sl.shapes.add_textbox(Cm(MARGIN), Cm(117.90), Cm(W - MARGIN * 2), Cm(0.62))
 _tf = _tb.text_frame
 _tf.margin_left = _tf.margin_right = _tf.margin_top = _tf.margin_bottom = 0
 _pp = _tf.paragraphs[0]
@@ -341,7 +354,7 @@ for _t, _b, _s in (('AI 활용·검증 — ', True, 10),
     _r.font.size = Pt(_s); _r.font.bold = _b
     _r.font.name = '맑은 고딕'
     _r.font.color.rgb = NAVY if _b else INK
-print('AI 문구 맨 아래 한 줄')
+print('맨 아래 두 줄 — 노트북 주소 · AI 문구')
 
 prs.save('TryprostatinB_LXRa_최종포스터.pptx')
 print('저장 완료')
