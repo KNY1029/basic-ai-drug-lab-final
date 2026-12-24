@@ -226,8 +226,10 @@ y = pic(sl, 'img/p_2d_interaction.png', C3, y, COLW,
         cap_size=14, scale=0.90) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('작용 스위치 His421. ', True, NAVY),
-    ('His421–Trp443은 LXR을 켜는 자리다 (Williams 외 2003). 공결정 작용제와 후보는 '
-     '이 자리에 수소결합을 만들었고, 유사체는 만들지 않았다.', False, INK)], SB, 1.12, 0, 6),
+    ('수용체를 켜진 모양으로 붙잡는 His–Trp 스위치는 LXRβ 구조에서 보고되었다 '
+     '(Williams 외 2003). 서열을 맞추면 LXRα에서 그 자리가 His421–Trp443이다. '
+     '공결정 작용제와 후보는 여기에 수소결합을 만들었고, 유사체는 만들지 않았다.',
+     False, INK)], SB, 1.12, 0, 6),
 ], gap_after=0.12)
 y = table(sl, C3, y, COLW, ['리간드', 'His421 수소결합', 'D–A 거리'],
   [['O90 공결정 (실측)', '있음', '3.66 Å'],
@@ -288,8 +290,8 @@ y = block(sl, C3, y, COLW, [
   ('참고문헌 및 도구', 15, 1.1, 0, 3),
   ('· Fang Y 외. J Nat Prod. 2024;87:322 (PMID 38334086, 유사체 결합 실험)   '
    '· Fradera X 외. J Mol Biol. 2010;399:120 (PDB 3IPS)   '
-   '· Williams S 외. J Biol Chem. 2003;278:27138 (His–Trp 스위치)   '
-   '· Savla S 외. Drug Discov Today. 2022;27:103321 (LXR 약물개발 난점)   '
+   '· Williams S 외. J Biol Chem. 2003;278:27138 (LXRβ의 His–Trp 스위치)   '
+   '· Savla SR 외. Expert Opin Ther Targets. 2022;26:645 (LXR과 죽상동맥경화)   '
    '· Bennett D 외. Recent Pat Cardiovasc Drug Discov. 2006;1:21 (LXR 약리)   '
    '· Eberhardt J 외. J Chem Inf Model. 2021;61:3891   '
    '· Adasme MF 외. Nucleic Acids Res. 2021;49:W530   '
