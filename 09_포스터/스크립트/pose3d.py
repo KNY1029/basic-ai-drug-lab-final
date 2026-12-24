@@ -73,7 +73,8 @@ if(!SHOW_O90) SHARED.forEach(function(r){
     var a = atoms[0];
     var dx=a.x-cx, dy=a.y-cy, dz=a.z-cz;
     var n=Math.sqrt(dx*dx+dy*dy+dz*dz) || 1;
-    var OUT = 3.4;                       // 옹스트롬. 구조 바깥으로 밀어낸다
+    var OUT = 2.0;   // 옹스트롬. 구조 바깥으로 밀어낸다. 더 밀면 가장자리
+                     // 잔기의 이름표가 그림 밖으로 나가 잘린다.
     v.addLabel(a.resn.charAt(0)+a.resn.slice(1,3).toLowerCase()+r,
       {position:{x:a.x+dx/n*OUT, y:a.y+dy/n*OUT, z:a.z+dz/n*OUT},
        backgroundColor:'#3C2340', backgroundOpacity:0.78,
@@ -106,8 +107,12 @@ if(SHOW_O90){
   v.setStyle({model:1}, {stick:{radius:0.20, colorscheme:'orangeCarbon'}});
 }
 v.zoomTo({or: [{resn:'LIG'}, {resi:SHARED, hetflag:false}]});
-v.zoom(1.30);
-v.rotate(8, 'x'); v.rotate(-18, 'y');
+v.zoom(1.00);
+// 시점은 손으로 고른 값이 아니다. 리간드 중원자를 화면에 비췄을 때
+// 가장 넓게 보이면서 His421 수소결합이 화면 안에 눕는 각도를 3도 간격
+// 격자에서 찾은 값이다 (리간드 투영 넓이 x 결합이 눕는 정도^2).
+// 계산은 run3/out/docking_complex_for_PLIP.pdb 좌표로 한다.
+v.rotate(12, 'x'); v.rotate(21, 'y');
 v.render();
 window.__ready = true;
 </script></body></html>

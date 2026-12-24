@@ -161,15 +161,24 @@ for (rn, rt), info in items:
     u = v / n
     ang0 = math.atan2(u[1], u[0])
     pos, best = None, None
-    for ring in range(5):                      # 안 비면 한 겹 더 바깥으로
-        r = n + 470 + ring * 300
-        for t in range(150):
-            ang = ang0 + (t // 2 + 1) * 0.075 * (1 if t % 2 == 0 else -1)
+    # 거품은 분자 중심에서 제 원자 쪽으로 난 선 위에 놓는 것이 원칙이다.
+    # 자리가 차 있으면 그 선에서 각도를 조금씩 틀어 보는데, 여기에 한계를
+    # 두지 않으면 반 바퀴를 돌아 제 원자 반대편에 가서 앉는다. 틀 수 있는
+    # 각도를 MAXDEG 로 묶고, 그래도 자리가 없으면 각도 대신 바깥으로 민다.
+    MAXDEG, STEP = 55, 0.075
+    NTRY = int(math.radians(MAXDEG) / STEP) * 2
+    for ring in range(9):                      # 안 비면 한 겹 더 바깥으로
+        r = n + 470 + ring * 260
+        for t in range(NTRY):
+            ang = ang0 + (t // 2 + 1) * STEP * (1 if t % 2 == 0 else -1)
             q = cen + np.array([math.cos(ang) * 1.52, math.sin(ang) * 0.74]) * r
             if on_mol(q):
                 continue                       # 구조 위는 아예 후보에서 뺀다
             gap = min((np.linalg.norm(q - z) for z in placed), default=1e9)
-            if best is None or gap > best[0]: best = (gap, q)
+            # 넉넉함과 '덜 틀어짐' 을 같이 본다. 넓기만 한 자리를 고르면
+            # 제 원자에서 먼 데로 간다.
+            _score = gap - 900 * abs(t // 2) * STEP
+            if best is None or _score > best[0]: best = (_score, q)
             if gap > 700: pos = q; break
         if pos is not None: break
     if pos is None:
