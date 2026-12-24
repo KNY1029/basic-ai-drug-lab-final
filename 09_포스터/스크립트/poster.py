@@ -7,7 +7,13 @@ from lib import *
 import json as _json
 
 # 참고문헌 서지는 PubMed 에서 받아 둔 것을 그대로 쓴다
-_REFS = _json.load(open('참고문헌서지.json', encoding='utf-8'))
+_KEEP = ['38334086', '20382159', '12736258', '36003057']
+# 포스터에는 본문이 이름으로 인용하는 것과 도킹에 쓴 구조의 출처만 둔다.
+# 도구 논문 다섯은 아래 '도구' 줄에 이름과 판이 적혀 있고, 노트북
+# 참고문헌 칸에 아홉 건 전부가 링크와 함께 있다.
+_REFS = [_r for _r in _json.load(open('참고문헌서지.json', encoding='utf-8'))
+         if _r['pmid'] in _KEEP]
+assert len(_REFS) == len(_KEEP), '참고문헌 서지에서 남길 것을 못 찾았다'
 
 prs = Presentation('template.pptx')
 sl = prs.slides[0]
@@ -63,7 +69,8 @@ runs(f, [('BHM24-1 질량분석에서 ', False, GREY),
          ('  →  Human LXRα (PDB 3IPS) 도킹 · PLIP 분석', False, GREY)],
      size=18, first=True, space_before=0, space_after=0, line=1.15)
 _, f = tb(sl, TX, 9.88, W - TX - 1.4, 1.8)
-para(f, '덕성여자대학교 약학과 · AI신약학과  |  기초AI신약실습 (2026) 최종 포스터  |  작성자: 김나연',
+para(f, '덕성여자대학교 약학과 · AI신약학과  |  기초AI신약실습 (2026) 최종 포스터'
+        '  |  작성자: 김나연 nahappy@duksung.ac.kr',
      size=15, color=GREY, first=True, space_before=0, space_after=0)
 
 # ---------- KPI 띠 ----------
@@ -100,7 +107,7 @@ for i, (t1, t2, t3) in enumerate(kpis):
 
 # =====================  1단  =====================
 y = BODY_TOP
-y = section(sl, C1, y, COLW, '배경 및 목적', '①', gap=0)
+y = section(sl, C1, y, COLW, '배경 및 목적', '1.', gap=0)
 y = block(sl, C1, y, COLW, [
   ([('후보 선정 논리. ', True, NAVY),
     ('유사체에 실험 자료가 있으면 어느 단백질을 볼지 짐작할 수 있고, 정작 그 '
@@ -122,7 +129,7 @@ y = block(sl, C1, y, COLW, [
    B, 1.12, 0, 6),
 ])
 
-y = section(sl, C1, y, COLW, '대상 물질 (리간드)', '②')
+y = section(sl, C1, y, COLW, '대상 물질 (리간드)', '2.')
 y = pic(sl, 'img/p_chrom.png', C1, y, COLW,
         '그림 1. BHM24-1의 BPC와 후보 피크 EIC (질량오차 −0.038 ppm).',
         cap_size=AUX) + 0.6
@@ -144,7 +151,7 @@ y = block(sl, C1, y, COLW, [
    '메톡시 하나만 더 달렸다.', SB, 1.1, 0, 0),
 ])
 
-y = section(sl, C1, y, COLW, '표적 (수용체) — LXRα (NR1H3)', '③')
+y = section(sl, C1, y, COLW, '표적 (수용체) — LXRα (NR1H3)', '3.')
 y = table(sl, C1, y, COLW, ['항목', '내용'],
   # PDB ID 는 윗줄과 참고문헌에만 있었다. 표적을 소개하는 표에 없으면
   # 찾는 사람이 표부터 본다. 해상도는 내려받은 3IPS.cif 의
@@ -160,7 +167,7 @@ y = block(sl, C1, y, COLW, [
   ('LXRα 작용제는 ABCA1을 올려 콜레스테롤 역수송을 촉진하므로 '
    '죽상동맥경화의 표적으로 연구된다 (Savla 2022).', SB, 1.1, 0, 0),
 ])
-y = section(sl, C1, y, COLW, '유사체의 LXRα 실험 근거', '④')
+y = section(sl, C1, y, COLW, '유사체의 LXRα 실험 근거', '4.')
 y = block(sl, C1, y, COLW, [
   ([('유사체 Tryprostatin A — 실험 근거 있음', True, NAVY)], SB, 1.08, 0, 0),
 ], gap_after=0.22)
@@ -185,7 +192,7 @@ print('1단 끝 %.1f cm' % y)
 
 # =====================  2단  =====================
 y = BODY_TOP
-y = section(sl, C2, y, COLW, '재료 및 방법', '⑤', gap=0)
+y = section(sl, C2, y, COLW, '재료 및 방법', '5.', gap=0)
 y = block(sl, C2, y, COLW, [
   ([('시료. ', True, NAVY),
     ('북한산 백운대 코스 화강암 지형 옆(채집지점 24)의 토양에서 분리한 미생물 '
@@ -207,7 +214,7 @@ y = table(sl, C2, y, COLW, ['단계', '도구 · 설정'],
    ['도킹', 'Vina 1.2.7 · exhaustiveness 32 · seed 42 · 포즈 10개'],
    ['상호작용', 'PLIP 3.0.2']],
   [7.0, 20.4], fs=TB, hfs=TB, rh=1.16, hh=1.3) + 0.2
-y = section(sl, C2, y, COLW, '재도킹 검증 — 방법이 맞는가', '⑥')
+y = section(sl, C2, y, COLW, '재도킹 검증', '6.')
 y = pic(sl, 'img/p_valid.png', C2, y, COLW,
         '그림 4. 공결정 리간드 O90을 같은 설정으로 다시 도킹한 결과.', cap_size=AUX) + 0.6
 y = table(sl, C2, y, COLW, ['검증 항목', '26 Å', '34 Å'],
@@ -220,7 +227,7 @@ y = block(sl, C2, y, COLW, [
     (' 이 설정으로 결정 포즈를 되찾을 수 있다는 뜻이다.', False, INK)], SB, 1.12, 0, 0),
 ])
 
-y = section(sl, C2, y, COLW, '도킹 결과', '⑦')
+y = section(sl, C2, y, COLW, '도킹 결과', '7.')
 y = table(sl, C2, y, COLW, ['리간드 (상자)', 'Vina', '중심거리', '4 Å'],
   [['O90 재도킹 (검증)', '−10.436', '0.37 Å', '32/32'],
    ['Tryprostatin B (후보)', '−10.225', '2.58 Å', '26/26'],
@@ -239,10 +246,10 @@ print('2단 끝 %.1f cm' % y)
 
 # =====================  3단  =====================
 y = BODY_TOP
-y = section(sl, C3, y, COLW, '상호작용 분석 (PLIP)', '⑧', gap=0)
+y = section(sl, C3, y, COLW, '상호작용 분석 (PLIP)', '8.', gap=0)
 y = pic(sl, 'img/p_2d_interaction.png', C3, y, COLW,
         '그림 6. 후보의 PLIP 접촉 15건(잔기 14개). 색은 상호작용 종류, 진한 테두리는 O90과 공유하는 잔기 6개.',
-        cap_size=AUX, scale=0.88) + 0.2
+        cap_size=AUX) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('작용 스위치 His421. ', True, NAVY),
     ('수용체를 켜진 모양으로 붙잡는 His–Trp 스위치는 LXRβ 구조에서 보고되었다 '
@@ -263,7 +270,7 @@ y = block(sl, C3, y, COLW, [
 y = pic(sl, 'img/p_contacts4.png', C3, y, COLW,
         '그림 7. 세 리간드의 접촉 잔기 비교 (최상위 포즈). 검은 테두리는 후보가 '
         '공결정과 공유하는 6개다. 칸의 글자는 상호작용 종류다.',
-        cap_size=AUX, scale=0.92) + 0.2
+        cap_size=AUX) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('접촉 잔기 수 ', True, NAVY),
     ('O90 8 · 후보 14 · 유사체 11,  ', False, INK),
@@ -285,7 +292,7 @@ y = block(sl, C3, y, COLW, [
      True, AMBER)], SB, 1.08, 0, 0),
 ])
 
-y = section(sl, C3, y, COLW, '이 계산의 한계', '⑨')
+y = section(sl, C3, y, COLW, '계산 예측의 한계', '9.')
 lims = [
  ('물질 미확정', '같은 질량의 다른 구조일 수 있다. 질량분석만으로는 가릴 수 없고 표준품 대조가 필요하다.'),
  ('짝이 되는 단백질이 다르다', '3IPS 결정에는 LXRα 두 분자가 서로 짝지어 있다(동형이합체). 몸 안에서 LXRα는 RXR이라는 다른 단백질과 짝을 이룬다(이형이합체). 주머니 자체는 같지만 주변 환경은 실제와 다르다.'),
@@ -300,7 +307,7 @@ y = block(sl, C3, y, COLW,
   [([('• ' + t + '  ', True, DARK), (d, False, INK)], 15, 1.08, 3, 0) for t, d in lims],
   )
 
-y = section(sl, C3, y, COLW, '결론', '⑩')
+y = section(sl, C3, y, COLW, '결론', '10.')
 y = block(sl, C3, y, COLW, [
   ('재도킹 검증(RMSD 0.852 Å)을 통과한 조건에서 후보를 도킹한 결과, 모든 중원자가 '
    '공결정 리간드에서 4 Å 이내인 포즈를 얻었고 접촉 잔기 6개(작용 스위치 His421 포함)를 '
