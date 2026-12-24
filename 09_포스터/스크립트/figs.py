@@ -4,10 +4,29 @@ import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 import numpy as np, pandas as pd
 
-for nm in ('Malgun Gothic', 'MalgunGothic', '맑은 고딕'):
-    if any(f.name == nm for f in fm.fontManager.ttflist):
-        plt.rcParams['font.family'] = nm; break
+import io as _bio, numpy as _np
+from PIL import Image as _PILI
+# 글꼴. 한글 글꼴 하나만 걸면 그 글꼴에 없는 글자가 네모로 나온다 —
+# 리눅스의 NanumGothic 에는 'Å' 가 없다. 한글과 Å 이 한 문장에 섞여 있어
+# 글꼴을 통째로 바꿀 수도 없다. matplotlib 은 font.family 가 목록일 때만
+# 글자 단위로 뒤 글꼴에 넘긴다 (sans-serif 목록 방식은 넘기지 않는다).
+_KO = ('Malgun Gothic', 'MalgunGothic', '맑은 고딕', 'NanumGothic', 'NanumBarunGothic')
+_names = [f.name for f in fm.fontManager.ttflist]
+_fam = [n for n in _KO if n in _names][:1] + ['DejaVu Sans']
+plt.rcParams['font.family'] = _fam
 plt.rcParams['axes.unicode_minus'] = False
+
+def _ink(ch):
+    _f = plt.figure(figsize=(1.4, 1.0), dpi=60); _f.text(.05, .25, ch, fontsize=34)
+    _b = _bio.BytesIO(); _f.savefig(_b, format='png'); plt.close(_f)
+    return _np.asarray(_PILI.open(_b).convert('L')) < 128
+
+# 목록에 있다고 그려지는 것은 아니다. 어느 글꼴에도 없는 글자는 네모로
+# 나오므로, 확인할 글자가 그 네모와 같으면 깨진 것이다.
+for _ch in ('Å', 'π'):
+    if _np.array_equal(_ink(_ch), _ink('\ue000')):
+        raise RuntimeError('%s 가 %s 에서 네모로 나온다' % (_ch, _fam))
+print('글꼴:', ' > '.join(_fam))
 # 주색 한 계열의 밝기 차이로만 구분한다. 색상을 더 늘리지 않는다.
 NAVY, BLUE, GREY, RED = '#1D4E4B', '#99BBB4', '#9aa7b4', '#A44A28'
 BIG, MED, SML = 30, 26, 22
@@ -73,7 +92,6 @@ ax.grid(axis='y', alpha=0.28); ax.set_axisbelow(True)
 for s in ('top','right'): ax.spines[s].set_visible(False)
 
 # 세 번째 칸: 상자 크기를 바꿔도 같은 포즈가 나오는가
-# (값은 실행된 노트북 출력에서 가져온 26 Å 포즈와 34 Å 포즈 사이의 RMSD)
 ax = axes[2]
 nm3 = ['O90\n(재도킹)', 'Tryprostatin B\n(후보)', 'Tryprostatin A\n(유사체)']
 r3 = [brmsd('O90_redock'), brmsd('TryprostatinB'), brmsd('TryprostatinA')]
@@ -89,7 +107,7 @@ for s_ in ('top','right'): ax.spines[s_].set_visible(False)
 
 fig.tight_layout(w_pad=5.5); fig.savefig('img/p_valid.png', dpi=170); plt.close(fig)
 
-# 그림에 적어 넣은 숫자를 남긴다. 검사가 원본과 맞는지 되짚는다.
+# 그림에 적어 넣은 숫자를 따로 남긴다.
 import json as _json
 _json.dump({'재도킹_RMSD_Å': {'26 A': _rd[0], '34 A': _rd[1]},
             '공결정중심까지_Å': dict(zip(('O90','후보','유사체'), d)),

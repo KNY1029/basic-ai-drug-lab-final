@@ -1,0 +1,110 @@
+[
+ {
+  "pmid": "38334086",
+  "au": "Fang Y",
+  "journal": "J Nat Prod",
+  "year": "2024",
+  "vol": "87",
+  "issue": "2",
+  "pages": "322-331",
+  "title": "Discovery of Anti-Hypercholesterolemia Agents Targeting LXRα from Marine Microorganism-Derived Natural Products.",
+  "doi": "10.1021/acs.jnatprod.3c01029",
+  "note": "유사체 결합 실험"
+ },
+ {
+  "pmid": "20382159",
+  "au": "Fradera X",
+  "journal": "J Mol Biol",
+  "year": "2010",
+  "vol": "399",
+  "issue": "1",
+  "pages": "120-32",
+  "title": "X-ray structures of the LXRalpha LBD in its homodimeric form and implications for heterodimer signaling.",
+  "doi": "10.1016/j.jmb.2010.04.005",
+  "note": "PDB 3IPS"
+ },
+ {
+  "pmid": "12736258",
+  "au": "Williams S",
+  "journal": "J Biol Chem",
+  "year": "2003",
+  "vol": "278",
+  "issue": "29",
+  "pages": "27138-43",
+  "title": "X-ray crystal structure of the liver X receptor beta ligand binding domain: regulation by a histidine-tryptophan switch.",
+  "doi": "10.1074/jbc.M302260200",
+  "note": "LXRβ의 His–Trp 스위치"
+ },
+ {
+  "pmid": "36003057",
+  "au": "Savla SR",
+  "journal": "Expert Opin Ther Targets",
+  "year": "2022",
+  "vol": "26",
+  "issue": "7",
+  "pages": "645-658",
+  "title": "Liver X receptor: a potential target in the treatment of atherosclerosis.",
+  "doi": "10.1080/14728222.2022.2117610",
+  "note": "LXR과 죽상동맥경화"
+ },
+ {
+  "pmid": "18221072",
+  "au": "Bennett D",
+  "journal": "Recent Pat Cardiovasc Drug Discov",
+  "year": "2006",
+  "vol": "1",
+  "issue": "1",
+  "pages": "21-46",
+  "title": "Non-steroidal LXR agonists; an emerging therapeutic strategy for the treatment of atherosclerosis.",
+  "doi": "10.2174/157489006775244245",
+  "note": "LXR 약리"
+ },
+ {
+  "pmid": "34278794",
+  "au": "Eberhardt J",
+  "journal": "J Chem Inf Model",
+  "year": "2021",
+  "vol": "61",
+  "issue": "8",
+  "pages": "3891-3898",
+  "title": "AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings.",
+  "doi": "10.1021/acs.jcim.1c00203",
+  "note": "Vina 1.2"
+ },
+ {
+  "pmid": "33950214",
+  "au": "Adasme MF",
+  "journal": "Nucleic Acids Res",
+  "year": "2021",
+  "vol": "49",
+  "issue": "W1",
+  "pages": "W530-W534",
+  "title": "PLIP 2021: expanding the scope of the protein-ligand interaction profiler to DNA and RNA.",
+  "doi": "10.1093/nar/gkab294",
+  "note": "PLIP"
+ },
+ {
+  "pmid": "9917408",
+  "au": "Word JM",
+  "journal": "J Mol Biol",
+  "year": "1999",
+  "vol": "285",
+  "issue": "4",
+  "pages": "1735-47",
+  "title": "Asparagine and glutamine: using hydrogen atom contacts in the choice of side-chain amide orientation.",
+  "doi": "10.1006/jmbi.1998.2401",
+  "note": "Reduce"
+ },
+ {
+  "pmid": "30886413",
+  "au": "Dührkop K",
+  "journal": "Nat Methods",
+  "year": "2019",
+  "vol": "16",
+  "issue": "4",
+  "pages": "299-302",
+  "title": "SIRIUS 4: a rapid tool for turning tandem mass spectra into metabolite structure information.",
+  "doi": "10.1038/s41592-019-0344-8",
+  "note": "SIRIUS"
+ }
+]

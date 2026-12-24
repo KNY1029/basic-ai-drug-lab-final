@@ -4,6 +4,10 @@ from pptx import Presentation
 from pptx.util import Cm, Pt
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from lib import *
+import json as _json
+
+# 참고문헌 서지는 PubMed 에서 받아 둔 것을 그대로 쓴다
+_REFS = _json.load(open('참고문헌서지.json', encoding='utf-8'))
 
 prs = Presentation('template.pptx')
 sl = prs.slides[0]
@@ -68,7 +72,9 @@ KY, KH = 13.3, 7.1
 # 'CSI' 와 '−43.642' 처럼 한 덩어리가 갈라진다. 끊는 자리를 직접 정한다.
 kpis = [('후보 물질', 'Tryprostatin B',
          ('BHM24-1 · RT 6.6 min', 'm/z 352.2020 · CSI −43.642')),
-        ('표적 단백질', 'LXRα',
+        # PDB ID 는 흐름 띠 한 줄과 ③ 표 안(1단 84 cm 지점)에만 있었다.
+        # 포스터에서 제일 먼저 보는 자리에 표적과 함께 둔다.
+        ('표적 단백질', 'LXRα (PDB 3IPS)',
          ('유사체 Tryprostatin A가 직접 결합', '(SPR Kd 10.2 nM)')),
         ('후보의 결합 에너지', '−10.225 kcal/mol',
          ('공결정 작용제 −10.436', '상자 26 Å')),
@@ -110,20 +116,20 @@ y = block(sl, C1, y, COLW, [
      '(SPR Kd 10.2 nM).', False, INK)], B, 1.12, 0, 6),
   ([('예상 생리활성 및 연구 질문. ', True, NAVY),
     ('유사체가 LXRα 작용제로 보고되었으므로, 후보도 같은 자리에 들어가는지와 '
-     '작용제가 쥐는 잔기를 함께 쥐는지를 본다.', False, INK)], B, 1.12, 0, 6),
+     '작용제가 접촉하는 잔기를 후보도 접촉하는지를 본다.', False, INK)], B, 1.12, 0, 6),
   ([('차별성. ', True, NAVY),
     ('후보 자신에게는 LXRα 자료가 없고 유사체에만 있다.', False, INK)],
    B, 1.12, 0, 6),
 ])
 
-y = section(sl, C1, y, COLW, '대상 물질', '②')
+y = section(sl, C1, y, COLW, '대상 물질 (리간드)', '②')
 y = pic(sl, 'img/p_chrom.png', C1, y, COLW,
         '그림 1. BHM24-1의 BPC와 후보 피크 EIC (질량오차 −0.038 ppm).',
         cap_size=AUX) + 0.6
 
 y = pic(sl, 'img/figB_analog.png', C1, y, COLW,
         '그림 2. 후보(왼쪽)와 실험 근거가 있는 유사체. 음영은 서로 다른 부분이다.',
-        cap_size=AUX, scale=0.86) + 0.3
+        cap_size=AUX) + 0.3
 y = block(sl, C1, y, COLW, [
   ([('SMILES  ', True, GREY),
     ('CC(=CCC1=C(C2=CC=CC=C2N1)C[C@H]3C(=O)N4CCC[C@H]4C(=O)N3)C', False, INK)],
@@ -138,7 +144,7 @@ y = block(sl, C1, y, COLW, [
    '메톡시 하나만 더 달렸다.', SB, 1.1, 0, 0),
 ])
 
-y = section(sl, C1, y, COLW, '표적 — LXRα (NR1H3)', '③')
+y = section(sl, C1, y, COLW, '표적 (수용체) — LXRα (NR1H3)', '③')
 y = table(sl, C1, y, COLW, ['항목', '내용'],
   # PDB ID 는 윗줄과 참고문헌에만 있었다. 표적을 소개하는 표에 없으면
   # 찾는 사람이 표부터 본다. 해상도는 내려받은 3IPS.cif 의
@@ -186,20 +192,25 @@ y = block(sl, C2, y, COLW, [
      '배양 추출물 BHM24-1.', False, INK)],
    SB, 1.12, 0, 0),
 ], gap_after=0.45)
+y = pic(sl, 'img/p_sample.png', C2, y, COLW,
+        '그림 3. (가) 시료를 채집한 지점. (나) 후보 선별 경로 — 각 단계를 지난 물질 수.', cap_size=AUX) + 0.45
 y = table(sl, C2, y, COLW, ['단계', '도구 · 설정'],
-  [['피크 검출', 'MZmine 4 — BPC·EIC, 품질 게이트 8항목'],
+  # BPC·EIC 는 질량분석에서 쓰는 말이라 그대로 두되 우리말로 풀어 둔다 —
+  # 그림 1 의 (가)(나) 가 바로 그 둘이다. '게이트 8 항목' 은 우리가 센
+  # 숫자일 뿐 읽는 사람에게는 아무 말도 아니어서, 무엇을 걸러 내는지로
+  # 바꾼다. 그림 3 의 깔때기도 같은 이유로 '구조를 볼 만한 피크' 라 쓴다.
+  [['피크 검출', 'MZmine 4 — 전체 크로마토그램(BPC)과 특정 질량만 뽑은 것(EIC)'],
+   ['피크 거르기', 'RT · 세기 · 피크 모양 · 질량오차와 MS2 품질'],
    ['구조 주석', 'SIRIUS 6.5.4 + CSI:FingerID — 상위 10건'],
    ['유사체 조사', 'ChEMBL · PubChem · PubMed — 실험 근거 확인'],
-   ['수용체 정리', 'Biopython — 체인 A, 물·이온 제거'],
+   ['수용체 정리', 'Biopython 1.89 — 체인 A, 물·이온 제거'],
    ['수소 추가', 'Reduce −BUILD (1,829개)'],
    ['변환', 'Meeko 0.8.0 → PDBQT'],
-   ['리간드', 'RDKit ETKDG → MMFF 최적화'],
+   ['리간드', 'RDKit 2026.09 — ETKDG → MMFF 최적화'],
    ['그리드 상자', '중심 = O90 무게중심 · 크기 26 Å과 34 Å 두 가지'],
    ['도킹', 'Vina 1.2.7 · exhaustiveness 32 · seed 42 · 포즈 10개'],
    ['상호작용', 'PLIP 3.0.2']],
-  [7.0, 20.4], fs=TB, hfs=TB, rh=1.16, hh=1.3) + 0.45
-y = pic(sl, 'img/p_sample.png', C2, y, COLW,
-        '그림 3. (가) 시료를 채집한 지점. (나) 후보 선별 경로 — 각 단계를 지난 물질 수.', cap_size=AUX) + 0.2
+  [7.0, 20.4], fs=TB, hfs=TB, rh=1.16, hh=1.3) + 0.2
 y = section(sl, C2, y, COLW, '재도킹 검증 — 방법이 맞는가', '⑥')
 y = pic(sl, 'img/p_valid.png', C2, y, COLW,
         '그림 4. 공결정 리간드 O90을 같은 설정으로 다시 도킹한 결과.', cap_size=AUX) + 0.6
@@ -222,7 +233,7 @@ y = table(sl, C2, y, COLW, ['리간드 (상자)', 'Vina', '중심거리', '4 Å'
   [10.8, 6.0, 5.4, 5.2], fs=TB, hfs=TB, rh=1.35, hh=1.4) + 0.4
 y = pic(sl, 'img/p_pose3d.png', C2, y, COLW,
         '그림 5. 후보의 도킹 최상위 포즈. 자주색이 O90과 공유하는 잔기 6개.',
-        cap_size=AUX, scale=0.86) + 0.2
+        cap_size=AUX) + 0.2
 y = block(sl, C2, y, COLW, [
   ('• 후보의 모든 중원자(26/26)가 공결정 리간드에서 4 Å 이내다. 26 Å 상자 결과이며 '
    '34 Å으로 넓혀도 같은 포즈다 (RMSD 0.110 Å).', SB, 1.1, 0, 0),
@@ -235,7 +246,7 @@ y = BODY_TOP
 y = section(sl, C3, y, COLW, '상호작용 분석 (PLIP)', '⑧', gap=0)
 y = pic(sl, 'img/p_2d_interaction.png', C3, y, COLW,
         '그림 6. 후보의 PLIP 접촉 15건(잔기 14개). 색은 상호작용 종류, 진한 테두리는 O90과 공유하는 잔기 6개.',
-        cap_size=AUX, scale=0.89) + 0.2
+        cap_size=AUX) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('작용 스위치 His421. ', True, NAVY),
     ('수용체를 켜진 모양으로 붙잡는 His–Trp 스위치는 LXRβ 구조에서 보고되었다 '
@@ -256,7 +267,7 @@ y = block(sl, C3, y, COLW, [
 y = pic(sl, 'img/p_contacts4.png', C3, y, COLW,
         '그림 7. 세 리간드의 접촉 잔기 비교 (최상위 포즈). 검은 테두리는 후보가 '
         '공결정과 공유하는 6개다. 칸의 글자는 상호작용 종류다.',
-        cap_size=AUX, scale=1.0) + 0.2
+        cap_size=AUX) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('접촉 잔기 수 ', True, NAVY),
     ('O90 8 · 후보 14 · 유사체 11,  ', False, INK),
@@ -313,15 +324,15 @@ y = block(sl, C3, y, COLW, [
   ('참고문헌 및 도구', AUX, 1.1, 0, 3),
   # 한 줄에 하나씩. 가운뎃점으로 이어 붙이면 어디서 끊기는지 몰라
   # 저자와 저널이 엉켜 보인다. 줄 수는 늘지만 한 건씩 눈에 들어온다.
-  ('· Fang Y 외. J Nat Prod. 2024;87:322 (PMID 38334086, 유사체 결합 실험)', REF, 1.12, 0, 0),
-  ('· Fradera X 외. J Mol Biol. 2010;399:120 (PDB 3IPS)', REF, 1.12, 0, 0),
-  ('· Williams S 외. J Biol Chem. 2003;278:27138 (LXRβ의 His–Trp 스위치)', REF, 1.12, 0, 0),
-  ('· Savla SR 외. Expert Opin Ther Targets. 2022;26:645 (LXR과 죽상동맥경화)', REF, 1.12, 0, 0),
-  ('· Bennett D 외. Recent Pat Cardiovasc Drug Discov. 2006;1:21 (LXR 약리)', REF, 1.12, 0, 0),
-  ('· Eberhardt J 외. J Chem Inf Model. 2021;61:3891 (Vina 1.2)', REF, 1.12, 0, 0),
-  ('· Adasme MF 외. Nucleic Acids Res. 2021;49:W530 (PLIP)', REF, 1.12, 0, 0),
-  ('· Word JM 외. J Mol Biol. 1999;285:1735 (Reduce)', REF, 1.12, 0, 0),
-  ('· Dührkop K 외. Nat Methods. 2019;16:299 (SIRIUS)', REF, 1.12, 0, 4),
+  # 서지는 PubMed 에서 받아 적어 둔 파일에서 만든다. 손으로 옮겨 적으면
+  # 권·호·쪽이 틀려도 모른다. 논문 제목은 포스터에서는 뺀다 — 아홉 건에
+  # 제목을 넣으면 13 cm 가 더 들고, 단에 그만한 자리가 없다. 제목까지
+  # 있는 전체 형식은 노트북 참고문헌 칸에 링크와 함께 있다.
+  *[('· %s 외. %s. %s;%s(%s):%s. PMID %s  (%s)'
+     % (_r['au'], _r['journal'], _r['year'], _r['vol'], _r['issue'],
+        _r['pages'], _r['pmid'], _r['note']), REF, 1.12, 0,
+     4 if _i == len(_REFS) - 1 else 0)
+    for _i, _r in enumerate(_REFS)],
   ('도구: MZmine · SIRIUS 6.5.4 · RDKit · Meeko 0.8.0 · Vina 1.2.7 · PLIP 3.0.2 · py3Dmol',
    REF, 1.1, 0, 0),
 ])
@@ -378,4 +389,7 @@ for _t, _b, _s in (('AI 활용·검증 — ', True, 10),
 print('맨 아래 두 줄 — 노트북 주소 · AI 문구')
 
 prs.save('TryprostatinB_LXRa_최종포스터.pptx')
+# 어느 글상자를 어디에 얼마나 크게 그렸는지 적어 둔다.
+# 높이맞추기.py 가 이 파일을 보고 실제 글 높이를 재어 돌려준다.
+dump_log()
 print('저장 완료')

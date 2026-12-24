@@ -21,6 +21,27 @@ HEAD  = RGBColor(0xDF, 0xEA, 0xE7)   # 절 제목 띠의 옅은 바탕
 FONT  = '맑은 고딕'
 SCALE = 1.42   # 90x120 cm(A0급) 가독성 보정
 
+
+# ---- 글상자 높이: 어림이 아니라 잰 값을 쓴다 ----------------------------
+# est_h 는 글자 너비를 어림해 줄 수를 센다. 그 어림이 15% 쯤 크게 잡혀서
+# 글상자가 글보다 길었고, 절 사이에 쓸데없는 빈칸이 생겼다. 파워포인트는
+# 자기가 그린 글의 높이를 알고 있으므로(TextRange.BoundHeight) 그 값을
+# 받아 쓴다. 순서는 poster.py → 높이맞추기.py → poster.py 다. 잰 값이
+# 아직 없으면 어림으로 간다 — 처음 돌릴 때와 글이 바뀐 자리가 그렇다.
+import hashlib as _hl, io as _io, json as _js, os as _os
+_MEASFILE = '_측정높이.json'
+_MEAS = _js.load(_io.open(_MEASFILE, encoding='utf-8')) if _os.path.exists(_MEASFILE) else {}
+_LOG = []          # 이번에 그린 글상자들 — 높이맞추기.py 가 읽는다
+
+def _key(text):
+    return _hl.md5(text.encode('utf-8')).hexdigest()[:16]
+
+def dump_log(path='_블록.json'):
+    _js.dump(_LOG, _io.open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    _n = sum(1 for b in _LOG if b['잰값'])
+    print('글상자 %d개 — 잰 값을 쓴 것 %d개' % (len(_LOG), _n))
+
+
 def tb(slide, x, y, w, h, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP):
     s = slide.shapes.add_textbox(Cm(x), Cm(y), Cm(w), Cm(h))
     f = s.text_frame
@@ -188,7 +209,12 @@ def block(slide, x, y, w, items, gap_after=0.0):
     for parts, size, line, sb, sa in items:
         txt = parts if isinstance(parts, str) else ''.join(p[0] for p in parts)
         specs.append((txt, size, line, sb, sa))
-    h = est_h(specs, w)
+    _txt = '\n'.join(t for t, *_ in specs)
+    _k = _key(_txt)
+    # 잰 값에는 글 높이만 들어 있다. 글상자의 위아래 여백을 더해 준다.
+    h = (_MEAS[_k] + 0.30) if _k in _MEAS else est_h(specs, w)
+    _LOG.append({'열쇠': _k, 'x': round(x, 2), 'y': round(y, 2),
+                 'w': round(w, 2), 'h': round(h, 2), '잰값': _k in _MEAS})
     _, f = tb(slide, x, y, w, h)
     for i, (parts, size, line, sb, sa) in enumerate(items):
         if isinstance(parts, str):

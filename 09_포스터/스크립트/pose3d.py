@@ -206,10 +206,15 @@ ax.text(ix + 6, iy - 10, 'O90(주황)과 겹쳐 본 것',
 
 ax.text(14, TOP/2, 'Tryprostatin B – LXRα 결합 포켓 (3IPS 체인 A)',
         fontsize=31, fontweight='bold', color='#1D4E4B', va='center')
-# 점수는 Vina 로그에서 읽는다. 손으로 적지 않는다.
-_SC = float([l for l in open('../gh/분석과정/09도킹3IPS/TryprostatinB집중26.log',
-                            encoding='utf-8', errors='ignore')
-             if l.strip().startswith('1 ')][0].split()[1])
+# 점수는 도킹 요약표에서 읽는다. 포스터 표가 쓰는 바로 그 파일이라
+# 둘이 어긋날 수 없다. 그림 안의 구조도 같은 run3 결과다.
+with _io.open('../run3/out/docking_summary.csv', encoding='utf-8-sig') as _f:
+    _SC = float(next(r for r in _csv.DictReader(_f)
+                     if list(r.values())[0] == 'Tryprostatin B 26 A')
+                ['Vina (kcal/mol)'])
+_n['Vina_kcal_per_mol'] = _SC
+_json.dump(_n, open('img/_fignums_pose3d.json', 'w', encoding='utf-8'),
+           ensure_ascii=False, indent=1)
 ax.text(W - 14, TOP/2, 'Vina  %.3f kcal/mol' % _SC,
         fontsize=27, color='#595959', va='center', ha='right')
 

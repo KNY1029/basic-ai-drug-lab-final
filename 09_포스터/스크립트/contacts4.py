@@ -4,18 +4,40 @@
 import io
 import matplotlib
 matplotlib.use('Agg')
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt, matplotlib.font_manager as fm
 from matplotlib.patches import Rectangle
 from matplotlib.lines import Line2D
 
-plt.rcParams['font.family'] = 'Malgun Gothic'
+import io as _bio, numpy as _np
+from PIL import Image as _PILI
+# 글꼴. 한글 글꼴 하나만 걸면 그 글꼴에 없는 글자가 네모로 나온다 —
+# 리눅스의 NanumGothic 에는 'Å' 가 없다. 한글과 Å 이 한 문장에 섞여 있어
+# 글꼴을 통째로 바꿀 수도 없다. matplotlib 은 font.family 가 목록일 때만
+# 글자 단위로 뒤 글꼴에 넘긴다 (sans-serif 목록 방식은 넘기지 않는다).
+_KO = ('Malgun Gothic', 'MalgunGothic', '맑은 고딕', 'NanumGothic', 'NanumBarunGothic')
+_names = [f.name for f in fm.fontManager.ttflist]
+_fam = [n for n in _KO if n in _names][:1] + ['DejaVu Sans']
+plt.rcParams['font.family'] = _fam
+plt.rcParams['axes.unicode_minus'] = False
+
+def _ink(ch):
+    _f = plt.figure(figsize=(1.4, 1.0), dpi=60); _f.text(.05, .25, ch, fontsize=34)
+    _b = _bio.BytesIO(); _f.savefig(_b, format='png'); plt.close(_f)
+    return _np.asarray(_PILI.open(_b).convert('L')) < 128
+
+# 목록에 있다고 그려지는 것은 아니다. 어느 글꼴에도 없는 글자는 네모로
+# 나오므로, 확인할 글자가 그 네모와 같으면 깨진 것이다.
+for _ch in ('Å', 'π'):
+    if _np.array_equal(_ink(_ch), _ink('\ue000')):
+        raise RuntimeError('%s 가 %s 에서 네모로 나온다' % (_ch, _fam))
+print('글꼴:', ' > '.join(_fam))
 plt.rcParams['axes.unicode_minus'] = False
 
 # Okabe-Ito 색맹 안전 팔레트 — 적록색약에서도 네 색이 서로 구분된다
 # 색은 그림 5와 같은 규약을 쓴다 (13주차 p.56 의 상호작용 종류별 색).
 HYD  = '#F0C2DF'   # 소수성
 HB   = '#2FBF3F'   # 수소결합
-PI   = '#EE7FC0'   # pi-스택
+PI   = '#EE7FC0'   # π-스택
 SALT = '#F6A623'   # 염다리
 MARK = '#000000'   # 공유 잔기 테두리 — 칸 색 어느 것과도 겹치지 않게 검정
 EMPTY = '#F2F5F8'
@@ -37,7 +59,7 @@ with io.open('plip_contacts.csv', encoding='utf-8-sig') as f:
                 cell[k] = 'hb'
             elif '수소결합' in kinds:
                 cell[k] = 'b'
-            elif 'pi-스택' in kinds:
+            elif 'π-스택' in kinds:
                 cell[k] = 'p'
             elif '염다리' in kinds:
                 cell[k] = 's'
@@ -72,7 +94,7 @@ for i, (key, label) in enumerate(ROWS):
             ax.add_patch(Rectangle((j, -i + 0.5), 1, 0.5, facecolor=SECOND[v],
                                    edgecolor='white', linewidth=2.6))
         # 색만으로 구분하지 않는다. Okabe-Ito는 적록 색각 이상을 위한 팔레트라
-        # 청색맹에서는 수소결합(주황)과 pi-스택(자주)이 거의 같은 색이 된다
+        # 청색맹에서는 수소결합(주황)과 π-스택(자주)이 거의 같은 색이 된다
         # (색 거리 2.7). 글자를 같이 넣으면 색각에 상관없이, 흑백으로 복사해도
         # 읽을 수 있다.
         if v:
@@ -103,7 +125,7 @@ for s in ax.spines.values():
 
 leg = [Line2D([], [], marker='s', ls='', ms=15, mfc=HYD,  mec='none', label='H 소수성'),
        Line2D([], [], marker='s', ls='', ms=15, mfc=HB,   mec='none', label='B 수소결합'),
-       Line2D([], [], marker='s', ls='', ms=15, mfc=PI,   mec='none', label='P pi-스택'),
+       Line2D([], [], marker='s', ls='', ms=15, mfc=PI,   mec='none', label='P π-스택'),
        Line2D([], [], marker='s', ls='', ms=15, mfc=SALT, mec='none', label='S 염다리'),
        Line2D([], [], marker='s', ls='', ms=15, mfc='none', mec=MARK, mew=2.2,
               label='후보가 공결정과 공유하는 6개')]
@@ -112,7 +134,9 @@ ax.legend(handles=leg, loc='upper center', bbox_to_anchor=(0.5, 1.26),
 
 fig.tight_layout()
 import json as _json
-_n = {'리간드별_접촉잔기수': {lab.split()[0]: sum(1 for r in RES if DATA[r].get(k))
+# 열쇠를 lab.split()[0] 로 잡으면 'Tryprostatin B' 와 'Tryprostatin A' 가
+# 똑같이 'Tryprostatin' 이 되어 하나가 덮인다. 칸 이름을 그대로 쓴다.
+_n = {'리간드별_접촉잔기수': {lab: sum(1 for r in RES if DATA[r].get(k))
                               for k, lab in ROWS},
       '공유_잔기수': len(SHARED)}
 _json.dump(_n, open('img/_fignums_contacts4.json', 'w', encoding='utf-8'),
