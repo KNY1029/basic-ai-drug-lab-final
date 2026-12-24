@@ -131,7 +131,7 @@ cen = pix.mean(axis=0)
 # 색이 뜻하는 것은 "어떤 종류의 상호작용인가" 하나뿐이다.
 TYPECOL = {
     '수소결합': ('#2FBF3F', '#1B7A26'),      # 칠 / 테두리·점선
-    '소수성':   ('#F0C2DF', '#B5779E'),
+    '소수성':   ('#F0C2DF', '#9C5580'),
     'π-스택':   ('#EE7FC0', '#B0397F'),
     '염다리':   ('#F6A623', '#9A6400'),
     '할로겐':   ('#7FD4E8', '#2B7D93'),
@@ -154,63 +154,120 @@ def on_mol(q):
     return bool((np.einsum('ij,ij->i', d, d) < 1.0).any())
 
 
-placed = []
+# ── 거품 자리잡기 ────────────────────────────────────────────────
+# 선이 엇갈리는 까닭은 하나다. 거품을 중요한 순서대로 하나씩 놓다 보면
+# 나중에 놓는 것이 먼저 놓인 것을 넘어가면서 각도 차례가 뒤집힌다.
+# 차례가 뒤집히면 두 선은 반드시 만난다. 그래서 먼저 모든 거품의 각도를
+# 한꺼번에 정하고, 그 다음에 그린다.
+#
+#   1) 잔기마다 제 원자 쪽 각도를 구한다 (이게 가장 바라는 자리다).
+#   2) 그 차례를 지키면서 최소 간격 GAPA 를 띄운다. 바라는 자리에서
+#      가장 덜 움직이는 답은 등위회귀(PAVA)로 바로 나온다.
+#   3) 반지름은 제 원자 거리 + 여유. 그래도 겹치거나 구조 위에 앉으면
+#      각도는 그대로 두고 바깥으로만 민다. 각도를 건드리면 차례가 깨진다.
+
+GAPA = math.radians(23.0)        # 거품 사이 최소 각 간격
+
+
+def pava(y, w=None):
+    """등위회귀 — 차례를 지키면서 y 에 가장 가까운 비내림 수열."""
+    v, n = [], []
+    for t in y:
+        v.append(t); n.append(1)
+        while len(v) > 1 and v[-2] > v[-1]:
+            b, bn = v.pop(), n.pop()
+            a, an = v.pop(), n.pop()
+            v.append((a * an + b * bn) / (an + bn)); n.append(an + bn)
+    out = []
+    for t, c in zip(v, n):
+        out += [t] * c
+    return out
+
+
+# 1) 바라는 각도와 반지름
+want = []
 for (rn, rt), info in items:
     idxs = info['idxs'] or [int(np.argmin(np.linalg.norm(pix - cen, axis=1)))]
     anchor = pix[idxs].mean(axis=0)
     v = anchor - cen
-    n = np.linalg.norm(v)
-    if n < 1: v = np.array([1.0, 0.0]); n = 1.0
-    u = v / n
-    ang0 = math.atan2(u[1], u[0])
-    pos, best = None, None
-    # 거품은 분자 중심에서 제 원자 쪽으로 난 선 위에 놓는 것이 원칙이다.
-    # 자리가 차 있으면 그 선에서 각도를 조금씩 틀어 보는데, 여기에 한계를
-    # 두지 않으면 반 바퀴를 돌아 제 원자 반대편에 가서 앉는다. 틀 수 있는
-    # 각도를 MAXDEG 로 묶고, 그래도 자리가 없으면 각도 대신 바깥으로 민다.
-    MAXDEG, STEP = 55, 0.075
-    NTRY = int(math.radians(MAXDEG) / STEP) * 2
-    for ring in range(9):                      # 안 비면 한 겹 더 바깥으로
-        r = n + 470 + ring * 260
-        for t in range(NTRY):
-            ang = ang0 + (t // 2 + 1) * STEP * (1 if t % 2 == 0 else -1)
-            q = cen + np.array([math.cos(ang) * 1.52, math.sin(ang) * 0.74]) * r
-            if on_mol(q):
-                continue                       # 구조 위는 아예 후보에서 뺀다
-            gap = min((np.linalg.norm(q - z) for z in placed), default=1e9)
-            # 넉넉함과 '덜 틀어짐' 을 같이 본다. 넓기만 한 자리를 고르면
-            # 제 원자에서 먼 데로 간다.
-            _score = gap - 900 * abs(t // 2) * STEP
-            if best is None or _score > best[0]: best = (_score, q)
-            if gap > 700: pos = q; break
-        if pos is not None: break
-    if pos is None:
-        # 다섯 겹을 다 돌아도 빈 자리가 없으면, 구조를 피한 자리 가운데
-        # 가장 널널한 곳으로. 그런 자리조차 없으면 더 바깥으로 민다.
-        pos = best[1] if best is not None else cen + np.array(
-            [math.cos(ang0) * 1.52, math.sin(ang0) * 0.74]) * (n + 2100)
-    placed.append(pos)
+    n = float(np.linalg.norm(v)) or 1.0
+    want.append({'key': (rn, rt), 'info': info, 'anchor': anchor,
+                 'ang': math.atan2(v[1], v[0]), 'n': n})
+
+# 2) 각도 차례를 지키며 간격을 띄운다. 원이므로 가장 넓게 벌어진 틈을
+#    잘라 한 줄로 펴고 푼다.
+want.sort(key=lambda d: d['ang'])
+A = [d['ang'] for d in want]
+k = max(range(len(A)), key=lambda i: (A[(i + 1) % len(A)] - A[i]) % (2 * math.pi))
+want = want[k + 1:] + want[:k + 1]
+base = want[0]['ang']
+th = [(d['ang'] - base) % (2 * math.pi) for d in want]
+fixed = [p + i * GAPA for i, p in
+         enumerate(pava([t - i * GAPA for i, t in enumerate(th)]))]
+span = fixed[-1] - fixed[0]
+assert span < 2 * math.pi - GAPA, '거품 %d개를 %.0f도 간격으로 둘 자리가 없다' % (
+    len(want), math.degrees(GAPA))
+for d, f in zip(want, fixed):
+    d['ang2'] = base + f
+
+# 3) 반지름 — 겹치면 각도는 두고 바깥으로만
+POS = {}
+placed = []
+for d in want:
+    e = np.array([math.cos(d['ang2']) * 1.52, math.sin(d['ang2']) * 0.74])
+    r = d['n'] + 470
+    for _ in range(40):
+        q = cen + e * r
+        if not on_mol(q) and all(
+                abs(q[0] - z[0]) > RX * 2.05 or abs(q[1] - z[1]) > RY * 2.25
+                for z in placed):
+            break
+        r += 150
+    POS[d['key']] = q
+    placed.append(q)
+
+_drift = sorted((abs(math.degrees((d['ang2'] - d['ang'] + math.pi)
+                                  % (2 * math.pi) - math.pi)) for d in want),
+                reverse=True)
+print('거품이 제 원자 방향에서 틀어진 각도: 최대 %.0f도, 가운데 %.0f도'
+      % (_drift[0], _drift[len(_drift) // 2]))
+
+for (rn, rt), info in items:
+    idxs = info['idxs'] or [int(np.argmin(np.linalg.norm(pix - cen, axis=1)))]
+    anchor = pix[idxs].mean(axis=0)
+    pos = POS[(rn, rt)]
 
     kind = '수소결합' if '수소결합' in info['kinds'] else sorted(info['kinds'])[0]
     fc, ec = TYPECOL.get(kind, ('#DDDDDD', '#777777'))
     shared = rn in SHARED
 
     # 잔기에서 리간드 원자로 가는 점선. 색은 상호작용 종류를 따른다.
+    # 점선은 원자에서 조금 떨어진 자리에서 시작해 거품 테두리에서 멈춘다.
+    # 거품 복판까지 그으면 끝이 거품에 덮여 어디에 닿는지 안 보이고,
+    # 너무 일찍 멈추면 끊어져 보인다.
     seg = pos - anchor
-    sn = np.linalg.norm(seg)
-    start = anchor + seg / sn * min(62.0, sn * 0.30)
-    ax.plot([start[0], pos[0]], [start[1], pos[1]],
-            ls=(0, (2.4, 2.4)), color=ec, lw=5.0 if kind == '수소결합' else 3.4,
-            zorder=3, alpha=0.95, dash_capstyle='round')
+    sn = float(np.linalg.norm(seg))
+    u2 = seg / sn
+    # 거품은 타원이라 방향마다 테두리까지 거리가 다르다.
+    rb = 1.0 / math.hypot(u2[0] / RX, u2[1] / RY)
+    start = anchor + u2 * min(115.0, sn * 0.22)
+    end = pos - u2 * (rb + 14)
+    ax.plot([start[0], end[0]], [start[1], end[1]],
+            ls=(0, (3.0, 2.6)), color=ec,
+            lw=16.0 if kind == '수소결합' else 11.0,
+            zorder=3, alpha=1.0, dash_capstyle='round')
 
     ax.add_patch(Ellipse(pos, RX * 2, RY * 2, facecolor=fc,
                          edgecolor=CRIM if shared else ec,
-                         lw=7.0 if shared else 2.4, zorder=4))
+                         lw=9.0 if shared else 3.4, zorder=4))
     ax.text(pos[0], pos[1], '%s\nA:%d' % (rt.upper(), rn),
             ha='center', va='center', fontsize=51, fontweight='bold',
             color='#1A1A1A', zorder=5, linespacing=1.2)
     if info['dists']:
-        ax.text(pos[0], pos[1] + RY + 52, '%.2f Å' % min(info['dists']),
+        # 거리 글씨는 점선이 나가는 쪽의 반대편에 붙인다. 늘 아래에 두면
+        # 아래로 내려가는 점선이 글씨를 뚫고 지나간다.
+        _sgn = -1.0 if u2[1] < -0.3 else 1.0
+        ax.text(pos[0], pos[1] + _sgn * (RY + 52), '%.2f Å' % min(info['dists']),
                 ha='center', va='center', fontsize=42, color=ec, zorder=5)
 
 # ---- 아래쪽 색 견본 범례 (수업 자료와 같은 모양) ----
