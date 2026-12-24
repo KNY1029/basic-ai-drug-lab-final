@@ -97,8 +97,8 @@ y = BODY_TOP
 y = section(sl, C1, y, COLW, '배경 및 목적', '①', gap=0)
 y = block(sl, C1, y, COLW, [
   ([('후보 선정 논리. ', True, NAVY),
-    ('유사체에 실험 근거가 있으면 어느 단백질을 볼지 짐작할 근거가 되고, 정작 그 물질 '
-     '자신은 시험된 적이 없으면 새로 볼 값어치가 있다.', False, INK)], B, 1.12, 0, 6),
+    ('유사체에 실험 자료가 있으면 어느 단백질을 볼지 짐작할 수 있고, 정작 그 '
+     '물질 자신은 시험된 적이 없으면 새로 볼 만하다.', False, INK)], B, 1.12, 0, 6),
   ([('후보물질을 찾은 배경. ', True, NAVY),
     ('토양 미생물 배양 추출물 BHM24-1의 LC-MS 피크를 SIRIUS로 주석한 뒤, 그 조건에 '
      '맞는 후보를 골랐다.', False, INK)], B, 1.12, 0, 6),
@@ -123,7 +123,7 @@ y = pic(sl, 'img/p_chrom.png', C1, y, COLW,
 
 y = pic(sl, 'img/figB_analog.png', C1, y, COLW,
         '그림 2. 후보(왼쪽)와 실험 근거가 있는 유사체. 음영은 서로 다른 부분이다.',
-        cap_size=AUX, scale=0.91) + 0.3
+        cap_size=AUX, scale=0.86) + 0.3
 y = block(sl, C1, y, COLW, [
   ([('SMILES  ', True, GREY),
     ('CC(=CCC1=C(C2=CC=CC=C2N1)C[C@H]3C(=O)N4CCC[C@H]4C(=O)N3)C', False, INK)],
@@ -140,7 +140,11 @@ y = block(sl, C1, y, COLW, [
 
 y = section(sl, C1, y, COLW, '표적 — LXRα (NR1H3)', '③')
 y = table(sl, C1, y, COLW, ['항목', '내용'],
+  # PDB ID 는 윗줄과 참고문헌에만 있었다. 표적을 소개하는 표에 없으면
+  # 찾는 사람이 표부터 본다. 해상도는 내려받은 3IPS.cif 의
+  # _refine.ls_d_res_high 값이다.
   [['유전자 / UniProt', 'NR1H3 / Q13133 (447 잔기)'],
+   ['쓴 구조', 'PDB 3IPS 체인 A — X선 2.26 Å, 작용제 O90 공결정'],
    ['종류', '옥시스테롤 리간드 핵수용체'],
    ['작동 방식', 'RXR과 이형이합체 → DR4 요소'],
    ['주요 기능', '콜레스테롤 항상성 조절'],
