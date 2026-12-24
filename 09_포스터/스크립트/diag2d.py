@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 import matplotlib.font_manager as fm
 from rdkit import Chem, RDLogger
-from rdkit.Chem import AllChem, Draw
+from rdkit.Chem import AllChem, rdDepictor, Draw
 from rdkit.Chem.Draw import rdMolDraw2D
 RDLogger.DisableLog('rdApp.*')
 for nm in ('Malgun Gothic','MalgunGothic'):
@@ -97,6 +97,11 @@ for kind, rn, rt, idx, d in inter:
 print('접촉 잔기 %d개' % len(byres))
 
 # 4) 2D 좌표 생성 후 그린다
+# coordgen 을 쓸지 말지를 못박는다. RDKit 의 기본값은 판에 따라 다르고,
+# 그림 2 는 이 그림에 맞추려고 끈 채로 본을 만든다. 여기서 기본값에 맡기면
+# 판이 바뀔 때 두 그림이 다른 방향으로 그려진다 — Colab 의 2026.09 에서
+# 실제로 그랬다. 같은 분자가 두 그림에서 다르게 놓이면 다른 물질로 보인다.
+rdDepictor.SetPreferCoordGen(False)
 AllChem.Compute2DCoords(mol)
 conf = mol.GetConformer()
 P = np.array([[conf.GetAtomPosition(i).x, conf.GetAtomPosition(i).y]
