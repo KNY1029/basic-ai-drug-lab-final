@@ -102,8 +102,11 @@ conf = mol.GetConformer()
 P = np.array([[conf.GetAtomPosition(i).x, conf.GetAtomPosition(i).y]
               for i in range(mol.GetNumAtoms())])
 
-d = rdMolDraw2D.MolDraw2DCairo(2300, 2300)
-o = d.drawOptions(); o.bondLineWidth = 11; o.scaleBondWidth = False
+# 분자 캔버스. 거품은 '원자까지 거리 + 470 px' 에 앉으므로, 분자를 키우면
+# 거품 고리는 그만큼은 안 커진다. 그래서 그림에서 구조가 차지하는 몫이
+# 커지고, 단 폭에 맞췄을 때 그림이 더 높아진다 (12.2 -> 14 cm 대).
+d = rdMolDraw2D.MolDraw2DCairo(4700, 4700)
+o = d.drawOptions(); o.bondLineWidth = 22; o.scaleBondWidth = False
 o.additionalAtomLabelPadding = 0.12
 rdMolDraw2D.PrepareAndDrawMolecule(d, mol)
 d.FinishDrawing()
@@ -141,7 +144,7 @@ items = sorted(byres.items(),
                                0 if kv[0][0] in SHARED else 1,
                                -len(kv[1]['idxs'])))
 from matplotlib.patches import Ellipse
-RX, RY = 300, 205                             # 잔기 타원 반지름(픽셀)
+RX, RY = 381, 260                             # 잔기 타원 반지름(픽셀)
 
 
 def on_mol(q):
@@ -204,11 +207,11 @@ for (rn, rt), info in items:
                          edgecolor=CRIM if shared else ec,
                          lw=7.0 if shared else 2.4, zorder=4))
     ax.text(pos[0], pos[1], '%s\nA:%d' % (rt.upper(), rn),
-            ha='center', va='center', fontsize=40, fontweight='bold',
+            ha='center', va='center', fontsize=51, fontweight='bold',
             color='#1A1A1A', zorder=5, linespacing=1.2)
     if info['dists']:
         ax.text(pos[0], pos[1] + RY + 52, '%.2f Å' % min(info['dists']),
-                ha='center', va='center', fontsize=33, color=ec, zorder=5)
+                ha='center', va='center', fontsize=42, color=ec, zorder=5)
 
 # ---- 아래쪽 색 견본 범례 (수업 자료와 같은 모양) ----
 used = []
@@ -223,18 +226,18 @@ for k in used:
                                facecolor=fc, edgecolor=ec, lw=2.2,
                                zorder=6, clip_on=False))
     ax.text(x + 0.030, LEGY + 0.015, k, transform=ax.transAxes,
-            fontsize=38, va='center', color='#1A1A1A', zorder=6)
+            fontsize=48, va='center', color='#1A1A1A', zorder=6)
     x += 0.030 + len(k) * 0.0205 + 0.045
 ax.add_patch(plt.Rectangle((x, LEGY), 0.022, 0.030, transform=ax.transAxes,
                            facecolor='white', edgecolor=CRIM, lw=6.0,
                            zorder=6, clip_on=False))
 ax.text(x + 0.030, LEGY + 0.015, '공결정 작용제 O90도 쥐는 잔기',
-        transform=ax.transAxes, fontsize=38, va='center', color='#1A1A1A', zorder=6)
+        transform=ax.transAxes, fontsize=48, va='center', color='#1A1A1A', zorder=6)
 ax.text(0.30, LEGY + 0.072, '상호작용', transform=ax.transAxes,
-        fontsize=40, fontweight='bold', color='#1A1A1A', zorder=6)
+        fontsize=51, fontweight='bold', color='#1A1A1A', zorder=6)
 
 ax.text(0.012, 0.988, 'Tryprostatin B – LXRα (PDB 3IPS)  2D 상호작용 다이어그램',
-        transform=ax.transAxes, fontsize=56, fontweight='bold', color=CRIM, va='top')
+        transform=ax.transAxes, fontsize=71, fontweight='bold', color=CRIM, va='top')
 
 # 그림에 적은 숫자를 남긴다. 감사가 그림끼리 어긋나는지 본다.
 import json as _json

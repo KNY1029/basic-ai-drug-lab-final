@@ -36,7 +36,13 @@ COLW = (W - 2*MARGIN - 2*GAP) / 3
 C1 = MARGIN; C2 = C1 + COLW + GAP; C3 = C2 + COLW + GAP
 BODY_TOP, BODY_BOT = 21.3, 117.6
 S = 1.0          # block 안 글자 기준
+# 글자 크기는 아래 다섯 가지만 쓴다. 중요도가 다르면 단을 바꾸고, 자리가
+# 모자란다고 0.5 씩 깎지 않는다. 그렇게 깎은 값이 여덟 가지로 늘어나
+# 17.5 · 18 처럼 구별도 안 되는 차이가 한 섹션 안에 섞여 있었다.
 B, SB = 19.5, 17.5   # 본문 / 작은 본문
+AUX = 14             # 곁들이 — 그림 설명 · SMILES · 한 줄 출처
+REF = 11             # 참고문헌 · 주소
+TB  = 15.5           # 표
 
 # ---------- 제목 ----------
 TX = 11.5      # 로고를 줄인 만큼 제목을 왼쪽으로 당긴다
@@ -111,15 +117,15 @@ y = block(sl, C1, y, COLW, [
 y = section(sl, C1, y, COLW, '대상 물질', '②')
 y = pic(sl, 'img/p_chrom.png', C1, y, COLW,
         '그림 1. BHM24-1의 BPC와 후보 피크 EIC (질량오차 −0.038 ppm).',
-        cap_size=14) + 0.6
+        cap_size=AUX) + 0.6
 
 y = pic(sl, 'img/figB_analog.png', C1, y, COLW,
         '그림 2. 후보(왼쪽)와 실험 근거가 있는 유사체. 음영은 서로 다른 부분이다.',
-        cap_size=14, scale=0.91) + 0.3
+        cap_size=AUX, scale=0.91) + 0.3
 y = block(sl, C1, y, COLW, [
   ([('SMILES  ', True, GREY),
     ('CC(=CCC1=C(C2=CC=CC=C2N1)C[C@H]3C(=O)N4CCC[C@H]4C(=O)N3)C', False, INK)],
-   13.5, 1.08, 0, 2),
+   AUX, 1.08, 0, 2),
   ([('InChIKey  ', True, GREY),
     ('GLWYBXPXOSKQAW-OALUTQOASA-N', False, INK),
     ('   PubChem CID 9863281', False, GREY)], 13.5, 1.08, 0, 5),
@@ -137,7 +143,7 @@ y = table(sl, C1, y, COLW, ['항목', '내용'],
    ['작동 방식', 'RXR과 이형이합체 → DR4 요소'],
    ['주요 기능', '콜레스테롤 항상성 조절'],
    ['발현 부위', '간 · 신장 · 장']],
-  [8.4, 19.0], fs=16, hfs=16, rh=1.45, hh=1.5) + 0.4
+  [8.4, 19.0], fs=TB, hfs=TB, rh=1.45, hh=1.5) + 0.4
 y = block(sl, C1, y, COLW, [
   ('LXRα 작용제는 ABCA1을 올려 콜레스테롤 역수송을 촉진하므로 '
    '죽상동맥경화의 표적으로 연구된다 (Savla 2022).', SB, 1.1, 0, 0),
@@ -150,14 +156,14 @@ y = table(sl, C1, y, COLW, ['측정', '값', '조건'],
   [['결합상수 Kd', '10.2 nM', 'SPR, 전장 인간 LXRα'],
    ['ABCA1 mRNA', '2.05 배', 'HepG2, 25 µM, 24 h'],
    ['CYP7A1 mRNA', '5.01 배', 'HepG2, 25 µM, 24 h']],
-  [7.4, 5.6, 14.4], fs=15, hfs=15.5, rh=1.2, hh=1.3) + 0.3
+  [7.4, 5.6, 14.4], fs=TB, hfs=TB, rh=1.2, hh=1.3) + 0.3
 y = block(sl, C1, y, COLW, [
   ('Fang Y 외. J Nat Prod. 2024;87:322-331. PMID 38334086', 14, 1.1, 0, 7),
   ([('후보 Tryprostatin B는 실험 근거가 없다. ', True, NAVY),
     ('원 논문 보충자료의 205종 라이브러리 전체를 대조해도 없었다.', False, INK)],
    SB, 1.12, 0, 4),
   ('그 목록에는 프레닐 자리가 다른 자리이성질체는 있었으나 후보 자신은 없었다.',
-   15, 1.1, 0, 4),
+   SB, 1.1, 0, 4),
   ('ChEMBL 입체이성질체 4종 LXRα 활성 0건, PubMed 54편 중 LXR 0편이다.',
    SB, 1.1, 0, 0),
 ], gap_after=0.62)
@@ -185,17 +191,17 @@ y = table(sl, C2, y, COLW, ['단계', '도구 · 설정'],
    ['그리드 상자', '중심 = O90 무게중심 · 크기 26 Å과 34 Å 두 가지'],
    ['도킹', 'Vina 1.2.7 · exhaustiveness 32 · seed 42 · 포즈 10개'],
    ['상호작용', 'PLIP 3.0.2']],
-  [7.0, 20.4], fs=15, hfs=15.5, rh=1.16, hh=1.3) + 0.45
+  [7.0, 20.4], fs=TB, hfs=TB, rh=1.16, hh=1.3) + 0.45
 y = pic(sl, 'img/p_sample.png', C2, y, COLW,
-        '그림 3. (가) 시료를 채집한 지점. (나) 후보 선별 경로 — 각 단계를 지난 물질 수.', cap_size=14) + 0.2
+        '그림 3. (가) 시료를 채집한 지점. (나) 후보 선별 경로 — 각 단계를 지난 물질 수.', cap_size=AUX) + 0.2
 y = section(sl, C2, y, COLW, '재도킹 검증 — 방법이 맞는가', '⑥')
 y = pic(sl, 'img/p_valid.png', C2, y, COLW,
-        '그림 4. 공결정 리간드 O90을 같은 설정으로 다시 도킹한 결과.', cap_size=14) + 0.6
+        '그림 4. 공결정 리간드 O90을 같은 설정으로 다시 도킹한 결과.', cap_size=AUX) + 0.6
 y = table(sl, C2, y, COLW, ['검증 항목', '26 Å', '34 Å'],
   [['결정 좌표와 RMSD', '0.852 Å', '0.888 Å'],
    ['기준 중심까지 거리', '0.37 Å', '0.33 Å'],
    ['4 Å 이내 원자', '32/32', '32/32']],
-  [13.4, 7.0, 7.0], fs=16, hfs=16, rh=1.45, hh=1.5) + 0.4
+  [13.4, 7.0, 7.0], fs=TB, hfs=TB, rh=1.45, hh=1.5) + 0.4
 y = block(sl, C2, y, COLW, [
   ([('두 상자 모두 2 Å 기준을 통과했다.', True, NAVY),
     (' 이 설정으로 결정 포즈를 되찾을 수 있다는 뜻이다.', False, INK)], SB, 1.12, 0, 0),
@@ -207,10 +213,10 @@ y = table(sl, C2, y, COLW, ['리간드 (상자)', 'Vina', '중심거리', '4 Å'
    ['Tryprostatin B (후보)', '−10.225', '2.58 Å', '26/26'],
    ['Tryprostatin A (유사체)', '−9.997', '1.42 Å', '28/28']],
 
-  [10.8, 6.0, 5.4, 5.2], fs=15.5, hfs=15.5, rh=1.35, hh=1.4) + 0.4
+  [10.8, 6.0, 5.4, 5.2], fs=TB, hfs=TB, rh=1.35, hh=1.4) + 0.4
 y = pic(sl, 'img/p_pose3d.png', C2, y, COLW,
         '그림 5. 후보의 도킹 최상위 포즈. 자주색이 O90과 공유하는 잔기 6개.',
-        cap_size=14, scale=0.86) + 0.2
+        cap_size=AUX, scale=0.86) + 0.2
 y = block(sl, C2, y, COLW, [
   ('• 후보의 모든 중원자(26/26)가 공결정 리간드에서 4 Å 이내다. 26 Å 상자 결과이며 '
    '34 Å으로 넓혀도 같은 포즈다 (RMSD 0.110 Å).', SB, 1.1, 0, 0),
@@ -223,7 +229,7 @@ y = BODY_TOP
 y = section(sl, C3, y, COLW, '상호작용 분석 (PLIP)', '⑧', gap=0)
 y = pic(sl, 'img/p_2d_interaction.png', C3, y, COLW,
         '그림 6. 후보의 PLIP 접촉 15건(잔기 14개). 색은 상호작용 종류, 진한 테두리는 O90과 공유하는 잔기 6개.',
-        cap_size=14, scale=0.90) + 0.2
+        cap_size=AUX, scale=0.90) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('작용 스위치 His421. ', True, NAVY),
     ('수용체를 켜진 모양으로 붙잡는 His–Trp 스위치는 LXRβ 구조에서 보고되었다 '
@@ -235,25 +241,25 @@ y = table(sl, C3, y, COLW, ['리간드', 'His421 수소결합', 'D–A 거리'],
   [['O90 공결정 (실측)', '있음', '3.66 Å'],
    ['Tryprostatin B (후보)', '있음', '2.78 Å'],
    ['Tryprostatin A (유사체)', '없음', '—']],
-  [11.4, 9.0, 7.0], fs=15, hfs=15.5, rh=1.2, hh=1.3) + 0.3
+  [11.4, 9.0, 7.0], fs=TB, hfs=TB, rh=1.2, hh=1.3) + 0.3
 y = block(sl, C3, y, COLW, [
   ('수소를 Reduce로 붙이지 않으면 세 경우 모두 이 결합이 잡히지 않는다. '
    '도킹 포즈에서 관찰된 기하학적 접촉일 뿐, 스위치를 작동시킨다는 증거는 아니다.',
-   15, 1.1, 0, 0),
+   SB, 1.1, 0, 0),
 ], gap_after=0.7)
 y = pic(sl, 'img/p_contacts4.png', C3, y, COLW,
         '그림 7. 세 리간드의 접촉 잔기 비교 (최상위 포즈). 검은 테두리는 후보가 공결정과 '
         '공유하는 6개 — Phe257 · Leu260 · Ala261 · Leu299 · Phe315 · His421. '
         '칸의 글자는 상호작용 종류다.',
-        cap_size=14, scale=1.0) + 0.2
+        cap_size=AUX, scale=1.0) + 0.2
 y = block(sl, C3, y, COLW, [
   ([('접촉 잔기 수 ', True, NAVY),
     ('O90 8 · 후보 14 · 유사체 11,  ', False, INK),
     ('O90과 공유 ', True, NAVY), ('후보 6 · 유사체 4', False, INK)],
-   16, 1.12, 0, 5),
+   SB, 1.12, 0, 5),
   ([('유사체가 양성 대조다. ', True, NAVY),
     ('LXRα 결합이 실험으로 확인된 물질이다. 둘 다 포켓에 들어갔고 점수로는 구분되지 '
-     '않는다 (−10.2 대 −10.0).', False, INK)], 15, 1.1, 0, 5),
+     '않는다 (−10.2 대 −10.0).', False, INK)], SB, 1.1, 0, 5),
   ([('겹치는 잔기 수는 최상위 포즈 하나만 본 값이다. ', True, AMBER),
     ('상위 10개를 보면 유사체도 His421에 닿고, O90조차 재도킹 최상위 포즈에서는 이 '
      '결합을 놓친다(3.66 → 4.42 Å).', True, AMBER)], 15, 1.08, 0, 0),
@@ -276,10 +282,10 @@ y = block(sl, C3, y, COLW, [
    '공결정 리간드에서 4 Å 이내인 포즈를 얻었고 접촉 잔기 6개(작용 스위치 His421 포함)를 '
    '공유했다.', SB, 1.14, 0, 6),
   ([('LXRα 결합 여부를 실험으로 확인할 가치가 있는 후보다.', True, NAVY)],
-   18, 1.14, 0, 5),
+   B, 1.14, 0, 5),
   ([('계산으로 본 것이다. ', True, RED),
     ('실제로 결합하는지, 어떻게 작동하는지는 실험으로 확인해야 한다.',
-     True, RED)], 15, 1.1, 0, 0),
+     True, RED)], SB, 1.1, 0, 0),
 ], gap_after=0.3)
 
 print('   (참고문헌 앞 %.1f cm)' % y)
@@ -287,18 +293,20 @@ print('   (참고문헌 앞 %.1f cm)' % y)
 # 구멍으로 남는다. 남는 자리는 단 맨 끝에 모이는 편이 낫다.
 y += 1.6
 y = block(sl, C3, y, COLW, [
-  ('참고문헌 및 도구', 15, 1.1, 0, 3),
-  ('· Fang Y 외. J Nat Prod. 2024;87:322 (PMID 38334086, 유사체 결합 실험)   '
-   '· Fradera X 외. J Mol Biol. 2010;399:120 (PDB 3IPS)   '
-   '· Williams S 외. J Biol Chem. 2003;278:27138 (LXRβ의 His–Trp 스위치)   '
-   '· Savla SR 외. Expert Opin Ther Targets. 2022;26:645 (LXR과 죽상동맥경화)   '
-   '· Bennett D 외. Recent Pat Cardiovasc Drug Discov. 2006;1:21 (LXR 약리)   '
-   '· Eberhardt J 외. J Chem Inf Model. 2021;61:3891   '
-   '· Adasme MF 외. Nucleic Acids Res. 2021;49:W530   '
-   '· Word JM 외. J Mol Biol. 1999;285:1735   '
-   '· Dührkop K 외. Nat Methods. 2019;16:299', 11, 1.1, 0, 4),
+  ('참고문헌 및 도구', AUX, 1.1, 0, 3),
+  # 한 줄에 하나씩. 가운뎃점으로 이어 붙이면 어디서 끊기는지 몰라
+  # 저자와 저널이 엉켜 보인다. 줄 수는 늘지만 한 건씩 눈에 들어온다.
+  ('· Fang Y 외. J Nat Prod. 2024;87:322 (PMID 38334086, 유사체 결합 실험)', REF, 1.12, 0, 0),
+  ('· Fradera X 외. J Mol Biol. 2010;399:120 (PDB 3IPS)', REF, 1.12, 0, 0),
+  ('· Williams S 외. J Biol Chem. 2003;278:27138 (LXRβ의 His–Trp 스위치)', REF, 1.12, 0, 0),
+  ('· Savla SR 외. Expert Opin Ther Targets. 2022;26:645 (LXR과 죽상동맥경화)', REF, 1.12, 0, 0),
+  ('· Bennett D 외. Recent Pat Cardiovasc Drug Discov. 2006;1:21 (LXR 약리)', REF, 1.12, 0, 0),
+  ('· Eberhardt J 외. J Chem Inf Model. 2021;61:3891 (Vina 1.2)', REF, 1.12, 0, 0),
+  ('· Adasme MF 외. Nucleic Acids Res. 2021;49:W530 (PLIP)', REF, 1.12, 0, 0),
+  ('· Word JM 외. J Mol Biol. 1999;285:1735 (Reduce)', REF, 1.12, 0, 0),
+  ('· Dührkop K 외. Nat Methods. 2019;16:299 (SIRIUS)', REF, 1.12, 0, 4),
   ('도구: MZmine · SIRIUS 6.5.4 · RDKit · Meeko 0.8.0 · Vina 1.2.7 · PLIP 3.0.2 · py3Dmol',
-   12, 1.1, 0, 0),
+   REF, 1.1, 0, 0),
 ])
 # ---- 3단 참고문헌 뒤에 재현 노트북 주소 ----
 # 드라이브 사본 주소. Colab 에서 '파일 > 드라이브에 사본 저장' 한 뒤
@@ -306,26 +314,25 @@ y = block(sl, C3, y, COLW, [
 # 비워 두면 그 줄이 나오지 않는다. 공유는 '링크가 있는 모든 사용자 - 뷰어'.
 DRIVE_URL = ''
 
-_rows = [([('재현 노트북  ', True, NAVY),
+_rows = [([('Colab 노트북  ', True, NAVY),
            ('colab.research.google.com/github/KNY1029/basic-ai-drug-lab-final'
             '/blob/main/TryprostatinB_LXRa_Docking_PLIP.ipynb', False, INK)],
-          11, 1.12, 0, 0)]
+          REF, 1.12, 0, 0)]
 if DRIVE_URL:
     _rows.append(([('드라이브 사본  ', True, NAVY),
-                   (DRIVE_URL.replace('https://', ''), False, INK)], 11, 1.12, 2, 0))
+                   (DRIVE_URL.replace('https://', ''), False, INK)], REF, 1.12, 2, 0))
 else:
     print('   (!) DRIVE_URL 이 비어 있다 — 드라이브 줄은 넣지 않았다')
 y = block(sl, C3, y + 1.0, COLW, _rows)
 
-_AIY = y + 0.7                 # AI 문구는 3단 맨 끝에 붙인다
 print('3단 끝 %.1f cm   (한계 %.1f)' % (y, BODY_BOT))
 
 
 # ---- 맨 아래 한 줄: 코드와 자료를 어디서 볼 수 있는지 ----
-_tb = sl.shapes.add_textbox(Cm(C3), Cm(_AIY), Cm(COLW), Cm(1.8))
+# AI 문구는 어느 한 단에 속한 말이 아니라 포스터 전체에 붙는 말이다.
+_tb = sl.shapes.add_textbox(Cm(MARGIN), Cm(117.75), Cm(W - MARGIN * 2), Cm(0.9))
 _tf = _tb.text_frame
 _tf.margin_left = _tf.margin_right = _tf.margin_top = _tf.margin_bottom = 0
-_tf.word_wrap = True
 _pp = _tf.paragraphs[0]
 for _t, _b, _s in (('AI 활용·검증 — ', True, 10),
                    ('구조 예측 SIRIUS, 정리·코드는 생성형 AI. 숫자는 전부 원본에서 '
@@ -334,7 +341,7 @@ for _t, _b, _s in (('AI 활용·검증 — ', True, 10),
     _r.font.size = Pt(_s); _r.font.bold = _b
     _r.font.name = '맑은 고딕'
     _r.font.color.rgb = NAVY if _b else INK
-print('AI 문구 3단 아래 %.1f cm' % _AIY)
+print('AI 문구 맨 아래 한 줄')
 
 prs.save('TryprostatinB_LXRa_최종포스터.pptx')
 print('저장 완료')
